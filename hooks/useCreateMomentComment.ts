@@ -21,9 +21,15 @@ export type SubmitCommentArgs = {
 type UseCreateMomentCommentArgs = {
   addComment: (comment: MintComment) => void;
   addReply: (parentCommentId: string, reply: MintComment) => void;
+  /** Opens the existing collect dialog when a non-holder tries to comment. */
+  onRequireCollect?: () => void;
 };
 
-const useCreateMomentComment = ({ addComment, addReply }: UseCreateMomentCommentArgs) => {
+const useCreateMomentComment = ({
+  addComment,
+  addReply,
+  onRequireCollect,
+}: UseCreateMomentCommentArgs) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { moment } = useMomentProvider();
   const { getAuthHeaders } = useAuthorizationProvider();
@@ -97,6 +103,7 @@ const useCreateMomentComment = ({ addComment, addReply }: UseCreateMomentComment
       } catch (error: unknown) {
         if (isCommentHolderError(error)) {
           toast.error("Collect this moment before commenting.");
+          onRequireCollect?.();
           return false;
         }
         toast.error((error as Error)?.message || "Failed to post comment");
@@ -105,7 +112,17 @@ const useCreateMomentComment = ({ addComment, addReply }: UseCreateMomentComment
         setIsSubmitting(false);
       }
     },
-    [addComment, addReply, getAuthHeaders, isPrepared, moment, primaryWallet, queryClient, username]
+    [
+      addComment,
+      addReply,
+      getAuthHeaders,
+      isPrepared,
+      moment,
+      onRequireCollect,
+      primaryWallet,
+      queryClient,
+      username,
+    ]
   );
 
   return { submitComment, isSubmitting };

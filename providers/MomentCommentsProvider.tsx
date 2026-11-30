@@ -15,11 +15,12 @@ const MomentCommentsContext = createContext<MomentCommentsContextValue | undefin
 export function MomentCommentsProvider({ children }: { children: ReactNode }) {
   const writeComment = useWriteComment();
   const comments = useComments();
+  const [isOpenCommentModal, setIsOpenCommentModal] = useState(false);
   const createComment = useCreateMomentComment({
     addComment: comments.addComment,
     addReply: comments.addReply,
+    onRequireCollect: () => setIsOpenCommentModal(true),
   });
-  const [isOpenCommentModal, setIsOpenCommentModal] = useState(false);
 
   return (
     <MomentCommentsContext.Provider

@@ -61,7 +61,7 @@ const MomentPage = () => {
           collection={collection}
           chainId={chainId}
           curated={false}
-          sortOrder="token_id_asc"
+          sortOrder="created_at_desc"
         >
           <MomentCollectionCarouselProvider
             collectionAddress={address as Address}

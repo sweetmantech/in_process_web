@@ -14,7 +14,9 @@ export const uploadToSupabase = async (file: File): Promise<string> => {
       .upload(path, file, { contentType: file.type, upsert: false });
     if (!error) return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
     if (attempt >= MAX_ATTEMPTS || !isRetryableStorageError(error)) {
-      throw new Error(`Supabase upload failed: ${error.message}`);
+      throw new Error(
+        `Supabase upload failed (status ${error.status ?? "none"}, attempt ${attempt}): ${error.message}`
+      );
     }
     await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * attempt));
   }

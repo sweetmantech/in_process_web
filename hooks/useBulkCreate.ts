@@ -102,17 +102,24 @@ const useBulkCreate = () => {
         updateItemStatus(item.id, { status: "uploading", progress: 0 });
 
         const isImage = item.mimeType.includes("image");
-        const uri = await withUploadErrorMessage(() =>
-          generateSingleFileMetadata({
-            imageFile: isImage ? item.file : null,
-            animationFile: isImage ? null : item.file,
-            previewFile: item.previewFile,
+        const uri = await withUploadErrorMessage(
+          () =>
+            generateSingleFileMetadata({
+              imageFile: isImage ? item.file : null,
+              animationFile: isImage ? null : item.file,
+              previewFile: item.previewFile,
+              mimeType: item.mimeType,
+              name: item.name,
+              description: item.description,
+              link: "",
+              onProgress: (p) => updateItemStatus(item.id, { progress: Math.round(p) }),
+            }),
+          {
+            flow: "bulk",
             mimeType: item.mimeType,
-            name: item.name,
-            description: item.description,
-            link: "",
-            onProgress: (p) => updateItemStatus(item.id, { progress: Math.round(p) }),
-          })
+            fileSize: item.file.size,
+            wallet: primaryWallet,
+          }
         );
 
         metadataUris.push(uri);

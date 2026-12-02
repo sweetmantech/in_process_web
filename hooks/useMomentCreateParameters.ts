@@ -9,20 +9,31 @@ import { useMetadataUploadProvider } from "@/providers/MetadataUploadProvider";
 import { useSmartAccountProvider } from "@/providers/SmartWalletAccountProvider";
 import { useCollectionsProvider } from "@/providers/CollectionsProvider";
 import { withUploadErrorMessage } from "@/lib/metadata/withUploadErrorMessage";
+import { useUserProvider } from "@/providers/UserProvider";
+import { useArtistProfile } from "./useArtistProfile";
 
 const useMomentCreateParameters = () => {
   const { isMiniApp } = useMiniAppProvider();
   const { primaryWallet, hasEOA } = useWalletsProvider();
   const { smartWallet } = useSmartAccountProvider();
-  const { form, priceUnit, price, startDate, name } = useMetadataFormProvider();
+  const { form, priceUnit, price, startDate, name, mimeType, imageFile, animationFile } =
+    useMetadataFormProvider();
   const { generateMetadataUri } = useMetadataUploadProvider();
   const { selectedCollection: collection } = useCollectionsProvider();
+  const { signedAddress } = useUserProvider();
+  const { data: profile } = useArtistProfile(signedAddress);
 
   const fetchParameters = async () => {
     const payoutRecipient = resolvePayoutRecipient(isMiniApp, hasEOA, primaryWallet, smartWallet);
     if (!payoutRecipient) throw new Error("Wallet not ready. Please try again.");
 
-    const momentMetadataUri = await withUploadErrorMessage(() => generateMetadataUri());
+    const momentMetadataUri = await withUploadErrorMessage(() => generateMetadataUri(), {
+      flow: "single",
+      mimeType,
+      fileSize: (animationFile ?? imageFile)?.size,
+      wallet: primaryWallet,
+      username: profile?.username,
+    });
     if (!name) return;
     const salesConfig = buildSalesConfig(priceUnit, price, startDate);
 

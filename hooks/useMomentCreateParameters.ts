@@ -9,6 +9,8 @@ import { useMetadataUploadProvider } from "@/providers/MetadataUploadProvider";
 import { useSmartAccountProvider } from "@/providers/SmartWalletAccountProvider";
 import { useCollectionsProvider } from "@/providers/CollectionsProvider";
 import { withUploadErrorMessage } from "@/lib/metadata/withUploadErrorMessage";
+import { useUserProvider } from "@/providers/UserProvider";
+import { useArtistProfile } from "./useArtistProfile";
 
 const useMomentCreateParameters = () => {
   const { isMiniApp } = useMiniAppProvider();
@@ -18,6 +20,8 @@ const useMomentCreateParameters = () => {
     useMetadataFormProvider();
   const { generateMetadataUri } = useMetadataUploadProvider();
   const { selectedCollection: collection } = useCollectionsProvider();
+  const { signedAddress } = useUserProvider();
+  const { data: profile } = useArtistProfile(signedAddress);
 
   const fetchParameters = async () => {
     const payoutRecipient = resolvePayoutRecipient(isMiniApp, hasEOA, primaryWallet, smartWallet);
@@ -28,6 +32,7 @@ const useMomentCreateParameters = () => {
       mimeType,
       fileSize: (animationFile ?? imageFile)?.size,
       wallet: primaryWallet,
+      username: profile?.username,
     });
     if (!name) return;
     const salesConfig = buildSalesConfig(priceUnit, price, startDate);

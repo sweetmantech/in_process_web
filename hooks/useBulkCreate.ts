@@ -24,6 +24,7 @@ import buildBatchContract from "@/lib/moment/buildBatchContract";
 import buildBatchTokens from "@/lib/moment/buildBatchTokens";
 
 import useBulkItems from "./useBulkItems";
+import { useArtistProfile } from "./useArtistProfile";
 
 const useBulkCreate = () => {
   const {
@@ -50,7 +51,8 @@ const useBulkCreate = () => {
     setSelectedIndex((current) => Math.min(current, bulkItems.length - 1));
   }, [bulkItems.length]);
 
-  const { isPrepared } = useUserProvider();
+  const { isPrepared, signedAddress } = useUserProvider();
+  const { data: profile } = useArtistProfile(signedAddress);
   const { walletsReady, primaryWallet, hasEOA } = useWalletsProvider();
   const { isMiniApp } = useMiniAppProvider();
   const { smartWallet } = useSmartAccountProvider();
@@ -119,6 +121,7 @@ const useBulkCreate = () => {
             mimeType: item.mimeType,
             fileSize: item.file.size,
             wallet: primaryWallet,
+            username: profile?.username,
           }
         );
 
@@ -174,6 +177,7 @@ const useBulkCreate = () => {
     isMiniApp,
     hasEOA,
     primaryWallet,
+    profile?.username,
     smartWallet,
     priceUnit,
     price,

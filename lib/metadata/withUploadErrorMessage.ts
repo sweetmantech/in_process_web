@@ -8,6 +8,7 @@ export type UploadErrorContext = {
   mimeType?: string;
   fileSize?: number;
   wallet?: string;
+  username?: string | null;
 };
 
 export async function withUploadErrorMessage<T>(
@@ -24,6 +25,7 @@ export async function withUploadErrorMessage<T>(
         flow: context.flow,
         mime_type: context.mimeType || "unknown",
         wallet: context.wallet,
+        username: context.username || "none",
       },
       contexts: {
         upload: {

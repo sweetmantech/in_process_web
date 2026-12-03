@@ -1,7 +1,16 @@
+import { type CreateRequestDetail, describeCreateRequest } from "./CreateRequestError";
+
 class CreatePendingError extends Error {
-  constructor() {
-    super("Create request did not finish");
+  detail?: CreateRequestDetail;
+
+  constructor(detail?: CreateRequestDetail) {
+    super(
+      detail
+        ? `Create request did not finish (${describeCreateRequest(detail)})`
+        : "Create request did not finish"
+    );
     this.name = "CreatePendingError";
+    this.detail = detail;
   }
 }
 

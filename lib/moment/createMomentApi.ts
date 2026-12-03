@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import { postCreateRequest } from "./postCreateRequest";
 import CreatePendingError from "./CreatePendingError";
+import CreateRequestError from "./CreateRequestError";
 import { getResponseErrorMessage } from "./getResponseErrorMessage";
 
 interface CreateMomentParameters {
@@ -23,6 +24,7 @@ export async function createMomentApi(
 
     if (!response.ok) {
       const text = await response.text();
+      const detail = { endpoint: "/moment/create", status: response.status, responseBody: text };
       const errorMessage = getResponseErrorMessage(text, "Failed to create moment");
 
       if (errorMessage.includes("failed to estimate gas") && attempt < maxRetries - 1) {
@@ -35,10 +37,10 @@ export async function createMomentApi(
         toast.info(
           "Gas estimation failed. It seems like the network is busy. Please try again in a few minutes."
         );
-        throw new Error(errorMessage);
+        throw new CreateRequestError(errorMessage, detail);
       }
-      if (response.status >= 500) throw new CreatePendingError();
-      throw new Error(errorMessage);
+      if (response.status >= 500) throw new CreatePendingError(detail);
+      throw new CreateRequestError(errorMessage, detail);
     }
 
     const result = await response.json();

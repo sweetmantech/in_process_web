@@ -163,7 +163,8 @@ const useBulkCreate = () => {
         error: err,
         pendingMessage:
           "Your moments may still be creating. Check your timeline before trying again.",
-        fallbackMessage: "Error creating moments",
+        errorMessage: "We couldn't publish your moments. Please try again.",
+        context: { flow: "bulk", wallet: primaryWallet, username: profile?.username },
         onVisitTimeline: primaryWallet ? () => push(`/${primaryWallet.toLowerCase()}`) : undefined,
       });
       markUploadingAsError();

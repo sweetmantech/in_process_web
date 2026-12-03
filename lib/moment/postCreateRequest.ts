@@ -11,6 +11,9 @@ export async function postCreateRequest(path: string, body: unknown): Promise<Re
     });
   } catch (error) {
     console.error(error);
-    throw new CreatePendingError();
+    throw new CreatePendingError({
+      endpoint: path,
+      reason: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
+    });
   }
 }

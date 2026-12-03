@@ -10,12 +10,14 @@ import { useRouter } from "next/navigation";
 import useTypeParam from "./useTypeParam";
 import { useCollectionsProvider } from "@/providers/CollectionsProvider";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
+import { useArtistProfile } from "./useArtistProfile";
 
 export default function useMomentCreate() {
   const [creating, setCreating] = useState<boolean>(false);
   const [createdTokenId, setCreatedTokenId] = useState<string>("");
   const { fetchParameters } = useMomentCreateParameters();
-  const { isPrepared } = useUserProvider();
+  const { isPrepared, signedAddress } = useUserProvider();
+  const { data: profile } = useArtistProfile(signedAddress);
   const { walletsReady, primaryWallet } = useWalletsProvider();
   const { setUploadProgress, setIsUploading } = useMetadataFormProvider();
   const { push } = useRouter();
@@ -57,7 +59,8 @@ export default function useMomentCreate() {
         error: err,
         pendingMessage:
           "Your moment may still be creating. Check your timeline before trying again.",
-        fallbackMessage: "Error creating",
+        errorMessage: "We couldn't publish your moment. Please try again.",
+        context: { flow: "single", wallet: primaryWallet, username: profile?.username },
         onVisitTimeline: primaryWallet ? () => push(`/${primaryWallet.toLowerCase()}`) : undefined,
       });
     }

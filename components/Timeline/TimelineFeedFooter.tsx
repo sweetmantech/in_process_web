@@ -8,14 +8,13 @@ import EndOfMoments from "./EndOfMoments";
 type TimelineFeedFooterProps = {
   hasMore: boolean;
   sentinelRef: RefObject<HTMLDivElement | null>;
-  columnCount: number;
 };
 
-const TimelineFeedFooter = ({ hasMore, sentinelRef, columnCount }: TimelineFeedFooterProps) => {
+const TimelineFeedFooter = ({ hasMore, sentinelRef }: TimelineFeedFooterProps) => {
   const { data, error, hasNextPage, isFetchingNextPage, fetchMore } = useTimelineProvider();
 
   if (hasMore) return <div ref={sentinelRef} className="h-px" />;
-  if (isFetchingNextPage) return <LoadingMoreMoments columnCount={columnCount} />;
+  if (isFetchingNextPage) return <LoadingMoreMoments />;
   if (error) return <LoadMoreError onRetry={fetchMore} />;
   if (hasNextPage) return <FetchMore fetchMore={fetchMore} />;
   if ((data?.pagination.page ?? 1) > 1) return <EndOfMoments />;

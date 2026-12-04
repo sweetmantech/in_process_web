@@ -49,11 +49,7 @@ const MomentsMasonryGrid = () => {
               </div>
             ))}
           </div>
-          <TimelineFeedFooter
-            hasMore={hasMore}
-            sentinelRef={sentinelRef}
-            columnCount={columns.length}
-          />
+          <TimelineFeedFooter hasMore={hasMore} sentinelRef={sentinelRef} />
         </>
       )}
     </div>

@@ -14,7 +14,7 @@ const MobileMomentsFeed = () => {
       {visibleMoments.map((moment, index) => (
         <MomentFeedCard key={moment.id} moment={moment} eager={index < 2} />
       ))}
-      <TimelineFeedFooter hasMore={hasMore} sentinelRef={sentinelRef} columnCount={1} />
+      <TimelineFeedFooter hasMore={hasMore} sentinelRef={sentinelRef} />
     </div>
   );
 };

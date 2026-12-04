@@ -1,21 +1,21 @@
-import SkeletonFeedCard from "@/components/HomePage/SkeletonFeedCard";
-import Spinner from "@/components/ui/spinner";
+const dotDelays = ["0ms", "150ms", "300ms"];
 
-const heights = [280, 340, 220, 300, 260, 360];
-
-const LoadingMoreMoments = ({ columnCount }: { columnCount: number }) => (
-  <div role="status" aria-live="polite">
-    <div className="flex gap-5">
-      {heights.slice(0, columnCount).map((height, index) => (
-        <div key={index} className="min-w-0 flex-1">
-          <SkeletonFeedCard height={height} />
-        </div>
+const LoadingMoreMoments = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    className="flex flex-col items-center gap-3 py-10 font-archivo text-sm text-grey-moss-400"
+  >
+    <div className="flex gap-1.5">
+      {dotDelays.map((delay) => (
+        <span
+          key={delay}
+          className="size-1.5 animate-pulse rounded-full bg-grey-moss-400"
+          style={{ animationDelay: delay }}
+        />
       ))}
     </div>
-    <div className="flex items-center justify-center gap-2 py-4 font-archivo text-sm text-grey-moss-400">
-      <Spinner className="size-3.5 border-grey-moss-400" />
-      Loading older moments…
-    </div>
+    Loading older moments
   </div>
 );
 

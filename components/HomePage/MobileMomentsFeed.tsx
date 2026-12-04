@@ -3,10 +3,10 @@
 import { useTimelineProvider } from "@/providers/TimelineProvider";
 import { useFeedScroll } from "@/hooks/useFeedScroll";
 import MomentFeedCard from "@/components/HomePage/MomentFeedCard";
-import FetchMore from "@/components/FetchMore";
+import TimelineFeedFooter from "@/components/Timeline/TimelineFeedFooter";
 
 const MobileMomentsFeed = () => {
-  const { moments, hasNextPage, fetchMore } = useTimelineProvider();
+  const { moments } = useTimelineProvider();
   const { visibleMoments, hasMore, sentinelRef } = useFeedScroll(moments);
 
   return (
@@ -14,11 +14,7 @@ const MobileMomentsFeed = () => {
       {visibleMoments.map((moment, index) => (
         <MomentFeedCard key={moment.id} moment={moment} eager={index < 2} />
       ))}
-      {hasMore ? (
-        <div ref={sentinelRef} className="h-px" />
-      ) : (
-        hasNextPage && <FetchMore fetchMore={fetchMore} />
-      )}
+      <TimelineFeedFooter hasMore={hasMore} sentinelRef={sentinelRef} columnCount={1} />
     </div>
   );
 };

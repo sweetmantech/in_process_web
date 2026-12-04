@@ -2,7 +2,7 @@ import { useTimelineProvider } from "@/providers/TimelineProvider";
 import MomentFeedCard from "@/components/HomePage/MomentFeedCard";
 import MasonryGridSkeleton from "./MasonryGridSkeleton";
 import NoMomentsFound from "@/components/MomentsGrid/NoMomentsFound";
-import FetchMore from "@/components/FetchMore";
+import TimelineFeedFooter from "@/components/Timeline/TimelineFeedFooter";
 import { useFeedScroll } from "@/hooks/useFeedScroll";
 import { useMasonryColumns } from "@/hooks/useMasonryColumns";
 import {
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const DESKTOP_PAGE_SIZE = 30;
 
 const MomentsMasonryGrid = () => {
-  const { moments, isLoading, hasNextPage, fetchMore } = useTimelineProvider();
+  const { moments, isLoading } = useTimelineProvider();
   const { visibleMoments, hasMore, sentinelRef } = useFeedScroll(moments, DESKTOP_PAGE_SIZE);
   const { columns, isPreMount } = useMasonryColumns(visibleMoments);
 
@@ -49,11 +49,7 @@ const MomentsMasonryGrid = () => {
               </div>
             ))}
           </div>
-          {hasMore ? (
-            <div ref={sentinelRef} className="h-px" />
-          ) : (
-            hasNextPage && <FetchMore fetchMore={fetchMore} />
-          )}
+          <TimelineFeedFooter hasMore={hasMore} sentinelRef={sentinelRef} />
         </>
       )}
     </div>

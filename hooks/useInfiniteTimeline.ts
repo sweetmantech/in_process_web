@@ -59,6 +59,7 @@ export function useInfiniteTimeline({
         contentType,
         protocol,
         curated,
+        sortOrder,
         future,
       });
     },

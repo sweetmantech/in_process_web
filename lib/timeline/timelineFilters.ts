@@ -5,6 +5,7 @@ export type ProtocolFilter = "All" | TimelineProtocol;
 export type ContentTypeFilter = "All" | AnalyticsContentType;
 export type PeriodFilter = "All" | Exclude<AnalyticsPeriod, "all">;
 export type ChainFilter = "All" | "1" | "10" | "8453";
+export type SortFilter = "newest" | "oldest";
 
 export const PROTOCOL_FILTER_TABS: {
   label: ProtocolFilter;
@@ -46,4 +47,12 @@ export const CHAIN_FILTER_TABS: {
   { label: "8453", displayLabel: "Base" },
   { label: "1", displayLabel: "Ethereum" },
   { label: "10", displayLabel: "Optimism" },
+];
+
+export const SORT_FILTER_TABS: {
+  label: SortFilter;
+  displayLabel: string;
+}[] = [
+  { label: "newest", displayLabel: "Newest first" },
+  { label: "oldest", displayLabel: "Oldest first" },
 ];

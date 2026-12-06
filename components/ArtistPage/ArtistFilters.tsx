@@ -5,6 +5,7 @@ import {
   CONTENT_TYPE_FILTER_TABS,
   PERIOD_FILTER_TABS,
   PROTOCOL_FILTER_TABS,
+  SORT_FILTER_TABS,
 } from "@/lib/timeline/timelineFilters";
 import type { ArtistFiltersProps } from "@/types/artistFilters";
 import FilterSelect from "./FilterSelect";
@@ -16,10 +17,12 @@ const ArtistFilters = ({
   contentType,
   period,
   chain,
+  sort,
   onProtocolChange,
   onContentTypeChange,
   onPeriodChange,
   onChainChange,
+  onSortChange,
 }: ArtistFiltersProps) => {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
@@ -47,6 +50,13 @@ const ArtistFilters = ({
         options={CHAIN_FILTER_TABS}
         onChange={onChainChange}
         withChainLogo
+      />
+      <FilterSelect
+        label="Sort"
+        value={sort}
+        options={SORT_FILTER_TABS}
+        onChange={onSortChange}
+        active={sort !== "newest"}
       />
       <ProfileViewTabs active={view} />
     </div>

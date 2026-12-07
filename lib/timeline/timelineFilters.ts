@@ -53,6 +53,6 @@ export const SORT_FILTER_TABS: {
   label: SortFilter;
   displayLabel: string;
 }[] = [
-  { label: "newest", displayLabel: "Newest first" },
-  { label: "oldest", displayLabel: "Oldest first" },
+  { label: "newest", displayLabel: "Newest" },
+  { label: "oldest", displayLabel: "Oldest" },
 ];

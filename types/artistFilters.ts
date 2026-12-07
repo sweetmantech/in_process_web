@@ -3,6 +3,7 @@ import type {
   ContentTypeFilter,
   PeriodFilter,
   ProtocolFilter,
+  SortFilter,
 } from "@/lib/timeline/timelineFilters";
 
 export type ProfileView = "timeline" | "collected";
@@ -13,10 +14,12 @@ export type ArtistFiltersProps = {
   contentType: ContentTypeFilter;
   period: PeriodFilter;
   chain: ChainFilter;
+  sort: SortFilter;
   onProtocolChange: (value: ProtocolFilter) => void;
   onContentTypeChange: (value: ContentTypeFilter) => void;
   onPeriodChange: (value: PeriodFilter) => void;
   onChainChange: (value: ChainFilter) => void;
+  onSortChange: (value: SortFilter) => void;
 };
 
 export type FilterSelectProps<T extends string> = {

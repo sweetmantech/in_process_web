@@ -13,6 +13,7 @@ import type {
   ContentTypeFilter,
   PeriodFilter,
   ProtocolFilter,
+  SortFilter,
 } from "@/lib/timeline/timelineFilters";
 import type { AnalyticsContentType, AnalyticsPeriod, TimelineProtocol } from "@/types/timeline";
 import { PROFILE_TIMELINE_LIMIT } from "@/lib/react-query/profileLimits";
@@ -22,6 +23,7 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
   const [contentTypeFilter, setContentTypeFilter] = useState<ContentTypeFilter>("All");
   const [periodFilter, setPeriodFilter] = useState<PeriodFilter>("All");
   const [chainFilter, setChainFilter] = useState<ChainFilter>("All");
+  const [sortFilter, setSortFilter] = useState<SortFilter>("newest");
   const { data: timelineStats, isLoading: isStatsLoading } = useTimelineStats(address);
 
   const showStatsLoading = isStatsLoading && !timelineStats;
@@ -62,10 +64,12 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
               contentType={contentTypeFilter}
               period={periodFilter}
               chain={chainFilter}
+              sort={sortFilter}
               onProtocolChange={setProtocolFilter}
               onContentTypeChange={setContentTypeFilter}
               onPeriodChange={setPeriodFilter}
               onChainChange={setChainFilter}
+              onSortChange={setSortFilter}
             />
           }
         />
@@ -78,6 +82,7 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
             contentType={contentType}
             period={period}
             chainId={chainId}
+            sortOrder={sortFilter === "oldest" ? "created_at_asc" : "created_at_desc"}
           >
             <MomentsTimeline />
           </TimelineProvider>

@@ -15,7 +15,7 @@ const LoadingMoreMoments = () => (
         />
       ))}
     </div>
-    Loading older moments
+    Loading more moments
   </div>
 );
 

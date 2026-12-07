@@ -9,6 +9,12 @@ export function sortTimelineMoments(
     return [...moments].sort((a, b) => Number(a.token_id) - Number(b.token_id));
   }
 
+  if (sortOrder === "created_at_asc") {
+    return [...moments].sort(
+      (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+    );
+  }
+
   return [...moments].sort(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );

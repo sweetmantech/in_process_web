@@ -16,7 +16,7 @@ export type AnalyticsChannel = "telegram" | "sms" | "web" | "api";
 export type AnalyticsContentType = "audio" | "image" | "video";
 export type TimelineProtocol = "in_process" | "catalog" | "sound.xyz" | "zora_media" | "zora";
 
-export type TimelineSortOrder = "created_at_desc" | "token_id_asc";
+export type TimelineSortOrder = "created_at_desc" | "created_at_asc" | "token_id_asc";
 
 export interface AnalyticsFilters {
   period?: AnalyticsPeriod;

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Image";
 import { ImageGalleryItem } from "@/lib/faq/faqImages";
 import { getCaptionClasses } from "@/lib/faq/getCaptionClasses";
 

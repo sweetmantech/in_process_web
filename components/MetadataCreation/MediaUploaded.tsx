@@ -1,5 +1,5 @@
 import { AudioPlayer } from "@/components/AudioPlayer";
-import Image from "next/image";
+import Image from "@/components/Image";
 import React, { Fragment } from "react";
 import PdfViewer from "../Renderers/LazyPdfViewer";
 import VideoPlayer from "@/components/VideoPlayer";

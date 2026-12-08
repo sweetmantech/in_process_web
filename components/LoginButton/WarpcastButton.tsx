@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Image";
 import truncateAddress from "@/lib/utils/truncateAddress";
 import { useMiniAppProvider } from "@/providers/MiniAppProvider";
 import { config } from "@/providers/WagmiProvider";

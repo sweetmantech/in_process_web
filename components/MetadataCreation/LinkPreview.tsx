@@ -1,5 +1,5 @@
 import LinkInput from "./LinkInput";
-import Image from "next/image";
+import Image from "@/components/Image";
 import { useMetadataFormProvider } from "@/providers/MetadataFormProvider";
 import { Globe } from "lucide-react";
 

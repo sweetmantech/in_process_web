@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Image";
 import PreviewModal from "./PreviewModal";
 import { useMetadataFormProvider } from "@/providers/MetadataFormProvider";
 import useTypeParam from "@/hooks/useTypeParam";

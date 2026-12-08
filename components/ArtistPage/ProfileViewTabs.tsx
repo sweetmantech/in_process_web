@@ -18,7 +18,7 @@ const ProfileViewTabs = ({ active }: Props) => {
   const basePath = `/${usePathname().split("/")[1]}`;
 
   return (
-    <nav aria-label="Profile view" className="flex items-center gap-4">
+    <nav aria-label="Profile view" className="flex items-center gap-7">
       {VIEW_OPTIONS.map((option) => {
         const isActive = option.label === active;
         return (
@@ -30,10 +30,10 @@ const ProfileViewTabs = ({ active }: Props) => {
               router.push(option.label === "timeline" ? basePath : `${basePath}/collected`);
             }}
             className={cn(
-              "font-archivo text-[14px] leading-none transition-colors duration-150",
+              "-mb-px border-b-2 px-0.5 pb-2.5 pt-1 font-archivo text-[16px] leading-none tracking-[-0.01em] transition-colors duration-150",
               isActive
-                ? "font-medium text-[#1a1a18] underline decoration-[#1a1a18] underline-offset-[6px]"
-                : "text-[#9a978e] hover:text-[#4a463d]"
+                ? "border-[#1a1a18] font-medium text-[#1a1a18]"
+                : "border-transparent text-[#9a978e] hover:text-[#4a463d]"
             )}
           >
             {option.displayLabel}

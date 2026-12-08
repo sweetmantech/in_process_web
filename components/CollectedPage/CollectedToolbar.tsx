@@ -11,20 +11,17 @@ type Props = {
 };
 
 const CollectedToolbar = ({ active, onChange }: Props) => (
-  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-    <FilterSelect
-      label="Content"
-      value={active}
-      options={CONTENT_TYPE_FILTER_TABS}
-      onChange={onChange}
-    />
-
-    <div
-      aria-hidden
-      className="hidden h-3 w-px shrink-0 bg-[#1a1a18]/15 md:block"
-    />
-
+  <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2">
     <ProfileViewTabs active="collected" />
+
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <FilterSelect
+        label="Content"
+        value={active}
+        options={CONTENT_TYPE_FILTER_TABS}
+        onChange={onChange}
+      />
+    </div>
   </div>
 );
 

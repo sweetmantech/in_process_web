@@ -92,7 +92,7 @@ const ProfileWithStats = ({ stats, toolbar }: Props) => {
       {toolbar ? (
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
           <SocialAccounts />
-          <div className="min-w-0 md:ml-auto">{toolbar}</div>
+          <div className="min-w-0 flex-1 md:ml-auto">{toolbar}</div>
         </div>
       ) : null}
     </div>

@@ -25,40 +25,50 @@ const ArtistFilters = ({
   onSortChange,
 }: ArtistFiltersProps) => {
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <FilterSelect
-        label="Protocol"
-        value={protocol}
-        options={PROTOCOL_FILTER_TABS}
-        onChange={onProtocolChange}
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <FilterSelect
+          label="Protocol"
+          value={protocol}
+          options={PROTOCOL_FILTER_TABS}
+          onChange={onProtocolChange}
+        />
+        <FilterSelect
+          label="Content"
+          value={contentType}
+          options={CONTENT_TYPE_FILTER_TABS}
+          onChange={onContentTypeChange}
+        />
+        <FilterSelect
+          label="Period"
+          value={period}
+          options={PERIOD_FILTER_TABS}
+          onChange={onPeriodChange}
+        />
+        <FilterSelect
+          label="Chain"
+          value={chain}
+          options={CHAIN_FILTER_TABS}
+          onChange={onChainChange}
+          withChainLogo
+        />
+      </div>
+
+      <div
+        aria-hidden
+        className="hidden h-3 w-px shrink-0 bg-[#1a1a18]/15 md:block"
       />
-      <FilterSelect
-        label="Content"
-        value={contentType}
-        options={CONTENT_TYPE_FILTER_TABS}
-        onChange={onContentTypeChange}
-      />
-      <FilterSelect
-        label="Period"
-        value={period}
-        options={PERIOD_FILTER_TABS}
-        onChange={onPeriodChange}
-      />
-      <FilterSelect
-        label="Chain"
-        value={chain}
-        options={CHAIN_FILTER_TABS}
-        onChange={onChainChange}
-        withChainLogo
-      />
-      <FilterSelect
-        label="Sort"
-        value={sort}
-        options={SORT_FILTER_TABS}
-        onChange={onSortChange}
-        active={sort !== "newest"}
-      />
-      <ProfileViewTabs active={view} />
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <FilterSelect
+          label="Sort"
+          value={sort}
+          options={SORT_FILTER_TABS}
+          onChange={onSortChange}
+          active={sort !== "newest"}
+        />
+        <ProfileViewTabs active={view} />
+      </div>
     </div>
   );
 };

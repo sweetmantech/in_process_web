@@ -25,24 +25,22 @@ function FilterSelect<T extends string>({
     <Select value={value} onValueChange={(v) => onChange(v as T)}>
       <SelectTrigger
         className={cn(
-          "h-auto min-h-0 w-auto gap-2 rounded-[12px] border px-3.5 py-2 font-archivo text-left shadow-none transition-all duration-150 focus:ring-0 focus:ring-offset-0",
-          "[&>span]:!block [&>span]:overflow-visible [&>span]:whitespace-normal [&>span]:!line-clamp-none",
-          "[&_svg]:size-3 [&_svg]:shrink-0 [&_svg]:opacity-55 [&_svg]:transition-transform [&[data-state=open]_svg]:rotate-180",
-          isActive
-            ? "border-tan-gold bg-tan-gold text-white"
-            : "border-[#efece4] bg-[#efece4] text-[#1a1a18] data-[state=open]:border-[#1a1a18]"
+          "h-auto min-h-0 w-auto gap-1.5 border-0 bg-transparent px-0 py-1 font-archivo text-left shadow-none transition-colors duration-150 focus:ring-0 focus:ring-offset-0",
+          "[&>span]:!flex [&>span]:items-center [&>span]:overflow-visible [&>span]:whitespace-nowrap [&>span]:!line-clamp-none",
+          "[&_svg]:size-3 [&_svg]:shrink-0 [&_svg]:opacity-45 [&_svg]:transition-transform [&[data-state=open]_svg]:rotate-180",
+          "data-[state=open]:opacity-100"
         )}
       >
-        <span className="text-[13px] font-medium leading-none">
-          <span
-            className={cn(
-              "block font-mono text-[8px] font-normal uppercase tracking-[0.08em] leading-none",
-              isActive ? "text-white/70" : "text-[#9a978e]"
-            )}
-          >
+        <span className="flex items-center gap-1.5 leading-none">
+          <span className="font-mono text-[9px] font-normal uppercase tracking-[0.08em] text-[#9a978e]">
             {label}
           </span>
-          <span className="mt-1 flex items-center gap-1 leading-none">
+          <span
+            className={cn(
+              "text-[13px] leading-none",
+              isActive ? "font-medium text-[#1a1a18]" : "font-normal text-[#4a463d]"
+            )}
+          >
             <SelectValue />
           </span>
         </span>

@@ -1,3 +1,5 @@
+"use client";
+
 import NextImage, { type ImageProps } from "next/image";
 import imageLoader from "@/lib/media/imageLoader";
 

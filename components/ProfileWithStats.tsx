@@ -12,7 +12,7 @@ export type { ProfileStat };
 
 type Props = {
   stats: ProfileStat[];
-  /** When set, socials move to a second row with this content on the right. */
+  /** Profile content nav + filters, rendered on their own row under the header. */
   toolbar?: ReactNode;
 };
 
@@ -79,22 +79,15 @@ const ProfileWithStats = ({ stats, toolbar }: Props) => {
               {isLoading ? <Skeleton className="h-5 w-[280px]" /> : bio}
             </p>
           )}
-          {!toolbar && (
-            <div className="mt-3">
-              <SocialAccounts />
-            </div>
-          )}
+          <div className="mt-3">
+            <SocialAccounts />
+          </div>
         </div>
 
         <ProfileStats stats={stats} />
       </div>
 
-      {toolbar ? (
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
-          <SocialAccounts />
-          <div className="min-w-0 md:ml-auto">{toolbar}</div>
-        </div>
-      ) : null}
+      {toolbar ? <div className="min-w-0 pt-1">{toolbar}</div> : null}
     </div>
   );
 };

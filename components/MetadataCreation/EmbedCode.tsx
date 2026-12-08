@@ -1,5 +1,5 @@
 import { CodeXml, X } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/Image";
 import isHtml from "is-html";
 import { useMetadataFormProvider } from "@/providers/MetadataFormProvider";
 

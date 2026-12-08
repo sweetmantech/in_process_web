@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Image";
 import { X } from "lucide-react";
 import { BulkItem } from "@/types/bulk";
 import { getMimeTypeIcon } from "@/lib/bulkUpload/getMimeTypeIcon";

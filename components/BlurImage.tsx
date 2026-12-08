@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { ImageProps } from "next/image";
+import Image, { type ImageProps } from "@/components/Image";
 import { useState } from "react";
 import getBlurUrl from "@/lib/media/getBlurUrl";
 
@@ -17,7 +17,7 @@ const BlurImage = ({ src, className = "", alt, lqip = false, ...props }: BlurIma
 
   // For local images or when blur URL can't be generated, use regular Image
   if (!blurUrl) {
-    return <Image src={src} alt={alt} className={className} {...props} />;
+    return <Image src={src!} alt={alt} className={className} {...props} />;
   }
 
   // For fill images
@@ -36,7 +36,7 @@ const BlurImage = ({ src, className = "", alt, lqip = false, ...props }: BlurIma
         {/* High-quality image */}
         <Image
           {...props}
-          src={src}
+          src={src!}
           alt={alt}
           className={`${className} transition-opacity duration-500 ${isLoaded ? "opacity-100" : "opacity-0"}`}
           onLoad={() => setIsLoaded(true)}
@@ -60,7 +60,7 @@ const BlurImage = ({ src, className = "", alt, lqip = false, ...props }: BlurIma
       {/* High-quality image - absolutely positioned until loaded so it doesn't collapse the container */}
       <Image
         {...props}
-        src={src}
+        src={src!}
         alt={alt}
         className={`${className} transition-opacity duration-500 ${isLoaded ? "opacity-100" : "absolute inset-0 opacity-0"}`}
         onLoad={() => setIsLoaded(true)}

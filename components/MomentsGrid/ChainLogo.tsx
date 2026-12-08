@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Image";
 import getChainLogo from "@/lib/chains/getChainLogo";
 
 interface ChainLogoProps {

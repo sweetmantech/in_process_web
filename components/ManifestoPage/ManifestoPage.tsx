@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Image";
 import MobileOnly from "@/components/Responsive/MobileOnly";
 import DesktopOnly from "@/components/Responsive/DesktopOnly";
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import Image from "next/image";
+import Image from "@/components/Image";
 
 interface ButtonsProps {
   shareUrl?: string;

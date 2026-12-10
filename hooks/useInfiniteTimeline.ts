@@ -22,6 +22,8 @@ export function useInfiniteTimeline({
   curated = true,
   sortOrder = "created_at_desc",
   future = true,
+  from,
+  to,
 }: UseTimelineParams = {}) {
   const [currentPage, setCurrentPage] = useState(page);
 
@@ -44,6 +46,8 @@ export function useInfiniteTimeline({
       curated,
       sortOrder,
       future,
+      from,
+      to,
     }),
     queryFn: ({ pageParam = 1 }) => {
       return fetchTimeline({
@@ -61,6 +65,8 @@ export function useInfiniteTimeline({
         curated,
         sortOrder,
         future,
+        from,
+        to,
       });
     },
     enabled,

@@ -41,6 +41,8 @@ export interface UseTimelineParams {
   curated?: boolean;
   sortOrder?: TimelineSortOrder;
   future?: boolean;
+  from?: string;
+  to?: string;
 }
 
 export interface FetchTimelineParams {
@@ -59,4 +61,6 @@ export interface FetchTimelineParams {
   sortOrder?: TimelineSortOrder;
   signal?: AbortSignal;
   future?: boolean;
+  from?: string;
+  to?: string;
 }

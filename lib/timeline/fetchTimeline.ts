@@ -17,6 +17,8 @@ export async function fetchTimeline({
   sortOrder,
   signal,
   future = true,
+  from,
+  to,
 }: FetchTimelineParams = {}): Promise<TimelineResponse> {
   const params = new URLSearchParams({
     page: String(page),
@@ -39,6 +41,8 @@ export async function fetchTimeline({
   params.append("curated", curated ? "true" : "false");
   if (!future) params.append("future", "false");
   if (sortOrder === "created_at_asc") params.append("sort", "oldest");
+  if (from) params.append("from", from);
+  if (to) params.append("to", to);
   const res = await fetch(`${IN_PROCESS_API}/timeline?${params.toString()}`, { signal });
   if (!res.ok) throw new Error("Failed to fetch timeline");
   return res.json();

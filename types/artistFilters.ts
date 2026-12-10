@@ -15,11 +15,16 @@ export type ArtistFiltersProps = {
   period: PeriodFilter;
   chain: ChainFilter;
   sort: SortFilter;
+  dateFrom: string;
+  dateTo: string;
   onProtocolChange: (value: ProtocolFilter) => void;
   onContentTypeChange: (value: ContentTypeFilter) => void;
   onPeriodChange: (value: PeriodFilter) => void;
   onChainChange: (value: ChainFilter) => void;
   onSortChange: (value: SortFilter) => void;
+  onDateFromChange: (value: string) => void;
+  onDateToChange: (value: string) => void;
+  onClearDateRange: () => void;
 };
 
 export type FilterSelectProps<T extends string> = {
@@ -28,6 +33,5 @@ export type FilterSelectProps<T extends string> = {
   options: { label: T; displayLabel: string }[];
   onChange: (value: T) => void;
   withChainLogo?: boolean;
-  /** Overrides default active style (value !== "All"). */
   active?: boolean;
 };

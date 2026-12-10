@@ -8,6 +8,7 @@ import {
   SORT_FILTER_TABS,
 } from "@/lib/timeline/timelineFilters";
 import type { ArtistFiltersProps } from "@/types/artistFilters";
+import DateRangeFields from "./DateRangeFields";
 import FilterSelect from "./FilterSelect";
 import ProfileViewTabs from "./ProfileViewTabs";
 
@@ -18,11 +19,16 @@ const ArtistFilters = ({
   period,
   chain,
   sort,
+  dateFrom,
+  dateTo,
   onProtocolChange,
   onContentTypeChange,
   onPeriodChange,
   onChainChange,
   onSortChange,
+  onDateFromChange,
+  onDateToChange,
+  onClearDateRange,
 }: ArtistFiltersProps) => {
   return (
     <div className="flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#1a1a18]/12">
@@ -46,7 +52,17 @@ const ArtistFilters = ({
           value={period}
           options={PERIOD_FILTER_TABS}
           onChange={onPeriodChange}
+          active={period !== "All"}
         />
+        {period === "custom" ? (
+          <DateRangeFields
+            dateFrom={dateFrom}
+            dateTo={dateTo}
+            onDateFromChange={onDateFromChange}
+            onDateToChange={onDateToChange}
+            onClear={onClearDateRange}
+          />
+        ) : null}
         <FilterSelect
           label="Chain"
           value={chain}

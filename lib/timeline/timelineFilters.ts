@@ -3,7 +3,7 @@ import type { TimelineProtocol } from "@/types/timeline";
 
 export type ProtocolFilter = "All" | TimelineProtocol;
 export type ContentTypeFilter = "All" | AnalyticsContentType;
-export type PeriodFilter = "All" | Exclude<AnalyticsPeriod, "all">;
+export type PeriodFilter = "All" | Exclude<AnalyticsPeriod, "all"> | "custom";
 export type ChainFilter = "All" | "1" | "10" | "8453";
 export type SortFilter = "newest" | "oldest";
 
@@ -37,6 +37,7 @@ export const PERIOD_FILTER_TABS: {
   { label: "day", displayLabel: "Last 24h" },
   { label: "week", displayLabel: "Last 7 days" },
   { label: "month", displayLabel: "Last 30 days" },
+  { label: "custom", displayLabel: "Custom range…" },
 ];
 
 export const CHAIN_FILTER_TABS: {

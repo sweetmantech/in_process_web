@@ -47,6 +47,8 @@ export function infiniteTimelineKey({
   curated = true,
   sortOrder = "created_at_desc",
   future = true,
+  from,
+  to,
 }: {
   limit: number;
   artistAddress?: string;
@@ -61,6 +63,8 @@ export function infiniteTimelineKey({
   curated?: boolean;
   sortOrder?: TimelineSortOrder;
   future?: boolean;
+  from?: string;
+  to?: string;
 }) {
   const { chainId: collectionChainId, address: normalizedCollection } =
     parseCollectionAddress(collection);
@@ -81,5 +85,7 @@ export function infiniteTimelineKey({
     curated,
     sortOrder,
     future,
+    from,
+    to,
   ] as const;
 }

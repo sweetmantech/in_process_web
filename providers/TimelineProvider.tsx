@@ -45,6 +45,8 @@ interface TimelineProviderProps {
   curated?: boolean;
   sortOrder?: TimelineSortOrder;
   future?: boolean;
+  from?: string;
+  to?: string;
 }
 
 export const TimelineProvider = ({
@@ -63,6 +65,8 @@ export const TimelineProvider = ({
   curated = true,
   sortOrder = "created_at_desc",
   future = true,
+  from,
+  to,
 }: TimelineProviderProps) => {
   const infiniteResult = useInfiniteTimeline({
     page: 1,
@@ -80,6 +84,8 @@ export const TimelineProvider = ({
     curated,
     sortOrder,
     future,
+    from,
+    to,
   });
 
   const paginatedResult = usePaginatedTimeline({

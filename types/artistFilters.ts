@@ -34,4 +34,6 @@ export type FilterSelectProps<T extends string> = {
   onChange: (value: T) => void;
   withChainLogo?: boolean;
   active?: boolean;
+  /** inline = compact top-bar control; panel = stacked underline field */
+  variant?: "inline" | "panel";
 };

@@ -9,7 +9,7 @@ const TelegramMomentHint = () => (
     >
       @in_process_chat_bot
     </a>
-    .
+    . Send photos, videos, YouTube or Instagram links, or plain text.
   </p>
 );
 

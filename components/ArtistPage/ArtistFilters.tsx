@@ -1,15 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  CHAIN_FILTER_TABS,
-  CONTENT_TYPE_FILTER_TABS,
-  PERIOD_FILTER_TABS,
-  PROTOCOL_FILTER_TABS,
-  SORT_FILTER_TABS,
-} from "@/lib/timeline/timelineFilters";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { SORT_FILTER_TABS } from "@/lib/timeline/timelineFilters";
+import { cn } from "@/lib/utils";
 import type { ArtistFiltersProps } from "@/types/artistFilters";
-import DateRangeFields from "./DateRangeFields";
+import ArtistFiltersPanel from "./ArtistFiltersPanel";
 import FilterSelect from "./FilterSelect";
 import ProfileViewTabs from "./ProfileViewTabs";
 
@@ -30,6 +26,7 @@ const ArtistFilters = ({
   onDateFromChange,
   onDateToChange,
   onClearDateRange,
+  onResetFilters,
 }: ArtistFiltersProps) => {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -51,28 +48,7 @@ const ArtistFilters = ({
       <div className="flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#1a1a18]/12">
         <ProfileViewTabs active={view} />
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-3">
-          <button
-            type="button"
-            aria-expanded={filtersOpen}
-            aria-controls="artist-filters-panel"
-            onClick={() => setFiltersOpen((open) => !open)}
-            className="inline-flex items-center gap-2 rounded-full border border-[#1a1a18]/12 bg-[#fffaf2] px-3 py-2 font-archivo text-[13px] leading-none text-[#1a1a18] transition-colors hover:border-[#1a1a18]/25"
-          >
-            Filters
-            {activeFilterCount > 0 ? (
-              <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#1a1a18] px-1.5 font-mono text-[11px] leading-none text-[#fffaf2]">
-                {activeFilterCount}
-              </span>
-            ) : null}
-            <span
-              aria-hidden="true"
-              className={`text-[10px] text-[#9a978e] transition-transform ${filtersOpen ? "rotate-180" : ""}`}
-            >
-              ▾
-            </span>
-          </button>
-
+        <div className="flex items-center gap-4 pb-3">
           <FilterSelect
             label="Sort"
             value={sort}
@@ -80,57 +56,55 @@ const ArtistFilters = ({
             onChange={onSortChange}
             active={sort !== "newest"}
           />
+
+          <span aria-hidden="true" className="h-3 w-px bg-[#1a1a18]/15" />
+
+          <button
+            type="button"
+            aria-expanded={filtersOpen}
+            aria-controls="artist-filters-panel"
+            onClick={() => setFiltersOpen((open) => !open)}
+            className={cn(
+              "inline-flex items-center gap-1.5 font-archivo text-[13px] leading-none transition-colors duration-150",
+              filtersOpen || activeFilterCount > 0
+                ? "text-[#1a1a18]"
+                : "text-[#4a463d] hover:text-[#1a1a18]"
+            )}
+          >
+            <SlidersHorizontal className="size-3.5" strokeWidth={1.5} />
+            Filter
+            {activeFilterCount > 0 ? (
+              <span className="font-mono text-[11px] text-[#9a978e]">({activeFilterCount})</span>
+            ) : null}
+            <ChevronDown
+              aria-hidden="true"
+              className={cn(
+                "size-3 opacity-45 transition-transform duration-150",
+                filtersOpen && "rotate-180"
+              )}
+            />
+          </button>
         </div>
       </div>
 
       {filtersOpen ? (
-        <div
-          id="artist-filters-panel"
-          className="mt-3 rounded-[12px] border border-[#1a1a18]/12 bg-[#fffaf2] px-3.5 py-3.5"
-        >
-          <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
-            <FilterSelect
-              label="Protocol"
-              value={protocol}
-              options={PROTOCOL_FILTER_TABS}
-              onChange={onProtocolChange}
-              variant="panel"
-            />
-            <FilterSelect
-              label="Content"
-              value={contentType}
-              options={CONTENT_TYPE_FILTER_TABS}
-              onChange={onContentTypeChange}
-              variant="panel"
-            />
-            <FilterSelect
-              label="Chain"
-              value={chain}
-              options={CHAIN_FILTER_TABS}
-              onChange={onChainChange}
-              withChainLogo
-              variant="panel"
-            />
-            <FilterSelect
-              label="Period"
-              value={period}
-              options={PERIOD_FILTER_TABS}
-              onChange={onPeriodChange}
-              active={period !== "All"}
-              variant="panel"
-            />
-          </div>
-
-          {period === "custom" ? (
-            <DateRangeFields
-              dateFrom={dateFrom}
-              dateTo={dateTo}
-              onDateFromChange={onDateFromChange}
-              onDateToChange={onDateToChange}
-              onClear={onClearDateRange}
-            />
-          ) : null}
-        </div>
+        <ArtistFiltersPanel
+          protocol={protocol}
+          contentType={contentType}
+          period={period}
+          chain={chain}
+          dateFrom={dateFrom}
+          dateTo={dateTo}
+          activeFilterCount={activeFilterCount}
+          onProtocolChange={onProtocolChange}
+          onContentTypeChange={onContentTypeChange}
+          onPeriodChange={onPeriodChange}
+          onChainChange={onChainChange}
+          onDateFromChange={onDateFromChange}
+          onDateToChange={onDateToChange}
+          onClearDateRange={onClearDateRange}
+          onResetFilters={onResetFilters}
+        />
       ) : null}
     </div>
   );

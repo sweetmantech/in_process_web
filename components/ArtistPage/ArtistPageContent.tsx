@@ -74,6 +74,13 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
     setDateTo("");
   };
 
+  const resetFilters = () => {
+    setProtocolFilter("All");
+    setContentTypeFilter("All");
+    setChainFilter("All");
+    handlePeriodChange("All");
+  };
+
   return (
     <div className="relative flex min-h-full w-full grow flex-col text-[#1c1a17]">
       <div className="relative grow px-[18px] pb-[30px] pt-[22px] md:px-10 md:pb-11 xl:px-14 2xl:px-20 3xl:px-28">
@@ -97,6 +104,7 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
               onDateFromChange={setDateFrom}
               onDateToChange={setDateTo}
               onClearDateRange={clearDateRange}
+              onResetFilters={resetFilters}
             />
           }
         />

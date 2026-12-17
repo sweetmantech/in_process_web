@@ -25,6 +25,11 @@ export type ArtistFiltersProps = {
   onDateFromChange: (value: string) => void;
   onDateToChange: (value: string) => void;
   onClearDateRange: () => void;
+  onResetFilters: () => void;
+};
+
+export type ArtistFiltersPanelProps = Omit<ArtistFiltersProps, "view" | "sort" | "onSortChange"> & {
+  activeFilterCount: number;
 };
 
 export type FilterSelectProps<T extends string> = {
@@ -34,6 +39,4 @@ export type FilterSelectProps<T extends string> = {
   onChange: (value: T) => void;
   withChainLogo?: boolean;
   active?: boolean;
-  /** inline = compact top-bar control; panel = stacked underline field */
-  variant?: "inline" | "panel";
 };

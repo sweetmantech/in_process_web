@@ -3,7 +3,6 @@
 import * as React from "react";
 import { CalendarIcon } from "@radix-ui/react-icons";
 import { format } from "date-fns";
-import "react-day-picker/dist/style.css";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -78,10 +77,10 @@ export function DateTimePicker({
             mode="single"
             selected={date}
             onSelect={handleDateSelect}
-            initialFocus
+            autoFocus
             captionLayout="dropdown"
-            fromYear={1969}
-            toYear={2030}
+            startMonth={new Date(1969, 0)}
+            endMonth={new Date(2030, 11)}
             disabled={disabledBefore ? { before: disabledBefore } : undefined}
           />
           <div className="flex flex-col divide-y sm:h-[300px] sm:flex-row sm:divide-x sm:divide-y-0">

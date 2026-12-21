@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { format, parse } from "date-fns";
 import { CalendarIcon, Cross2Icon } from "@radix-ui/react-icons";
-import "react-day-picker/dist/style.css";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -83,7 +82,7 @@ const DateField = ({
             ...(disabledBefore ? [{ before: disabledBefore }] : []),
             ...(disabledAfter ? [{ after: disabledAfter }] : []),
           ]}
-          initialFocus
+          autoFocus
         />
       </PopoverContent>
     </Popover>

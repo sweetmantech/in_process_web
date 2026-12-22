@@ -3,7 +3,9 @@ import NoMomentsFound from "@/components/MomentsGrid/NoMomentsFound";
 import TimelineFeedFooter from "@/components/Timeline/TimelineFeedFooter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useFeedScroll } from "@/hooks/useFeedScroll";
+import useViewport from "@/hooks/useViewport";
 import MomentListRow from "./MomentListRow";
+import MobileMomentListRow from "./MobileMomentListRow";
 
 const PAGE_SIZE = 50;
 
@@ -21,6 +23,7 @@ const headerClass =
 const MomentsList = () => {
   const { moments, isLoading } = useTimelineProvider();
   const { visibleMoments, hasMore, sentinelRef } = useFeedScroll(moments, PAGE_SIZE);
+  const isMobile = useViewport() === "mobile";
 
   if (isLoading) {
     return (
@@ -33,6 +36,19 @@ const MomentsList = () => {
   }
 
   if (moments.length === 0) return <NoMomentsFound />;
+
+  if (isMobile) {
+    return (
+      <div className="relative z-30 w-full pb-6">
+        <ul className="rounded-lg border border-[#e4e0d7] bg-[#fbfaf7] px-3">
+          {visibleMoments.map((moment) => (
+            <MobileMomentListRow key={moment.id} moment={moment} />
+          ))}
+        </ul>
+        <TimelineFeedFooter hasMore={hasMore} sentinelRef={sentinelRef} />
+      </div>
+    );
+  }
 
   return (
     <div className="relative z-30 w-full pb-6">

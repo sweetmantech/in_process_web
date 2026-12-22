@@ -30,10 +30,8 @@ const ProfileViewTabs = ({ active }: Props) => {
               router.push(option.label === "timeline" ? basePath : `${basePath}/collected`);
             }}
             className={cn(
-              "-mb-px border-b border-transparent pb-3 font-spectral text-[20px] leading-none transition-colors duration-150 md:text-[22px]",
-              isActive
-                ? "border-[#1a1a18] font-spectral-medium text-[#1a1a18]"
-                : "text-[#9a978e] hover:text-[#4a463d]"
+              "-mb-px border-b border-transparent pb-3 font-archivo-heavy text-base leading-none transition-colors duration-150 md:text-lg",
+              isActive ? "border-[#1a1a18] text-[#1a1a18]" : "text-[#77736a] hover:text-[#1a1a18]"
             )}
           >
             {option.displayLabel}

@@ -49,7 +49,7 @@ const ArtistFilters = ({
       <div className="flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#1a1a18]/15">
         <ProfileViewTabs active={view} />
 
-        <div className="flex items-center gap-4 pb-3">
+        <div className="flex min-h-11 items-center gap-4 pb-3">
           <FilterSelect
             label="Sort"
             value={sort}

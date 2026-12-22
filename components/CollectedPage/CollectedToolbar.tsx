@@ -11,7 +11,7 @@ type Props = {
 };
 
 const CollectedToolbar = ({ active, onChange }: Props) => (
-  <div className="flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#1a1a18]/12">
+  <div className="flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#1a1a18]/15">
     <ProfileViewTabs active="collected" />
 
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-3">

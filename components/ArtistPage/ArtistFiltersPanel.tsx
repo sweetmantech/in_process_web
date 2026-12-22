@@ -27,7 +27,7 @@ const ArtistFiltersPanel = ({
   onClearDateRange,
   onResetFilters,
 }: ArtistFiltersPanelProps) => (
-  <div id="artist-filters-panel" className="border-b border-[#1a1a18]/12 py-3.5">
+  <div id="artist-filters-panel" className="border-b border-[#1a1a18]/15 py-3.5">
     <div className="flex flex-wrap items-center justify-end gap-x-7 gap-y-3">
       {activeFilterCount > 0 ? (
         <button

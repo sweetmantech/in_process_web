@@ -6,6 +6,8 @@ import { TimelineProvider } from "@/providers/TimelineProvider";
 import { Address } from "viem";
 import ProfileWithStats from "@/components/ProfileWithStats";
 import ArtistFilters from "./ArtistFilters";
+import LayoutToggle from "./LayoutToggle";
+import { useTimelineLayout } from "@/hooks/useTimelineLayout";
 import { useTimelineStats } from "@/hooks/useTimelineStats";
 import { formatStatValue } from "@/lib/stats/formatStatValue";
 import { localDateToFromIso, localDateToToIso } from "@/lib/timeline/localDateRangeToIso";
@@ -28,6 +30,7 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const { data: timelineStats, isLoading: isStatsLoading } = useTimelineStats(address);
+  const { layout, setLayout } = useTimelineLayout();
 
   const showStatsLoading = isStatsLoading && !timelineStats;
   const stats = [
@@ -105,6 +108,7 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
               onDateToChange={setDateTo}
               onClearDateRange={clearDateRange}
               onResetFilters={resetFilters}
+              layoutToggle={<LayoutToggle layout={layout} onChange={setLayout} />}
             />
           }
         />
@@ -121,7 +125,7 @@ const ArtistPageContent = ({ address }: { address: Address }) => {
             from={from}
             to={to}
           >
-            <MomentsTimeline />
+            <MomentsTimeline layout={layout} />
           </TimelineProvider>
         </div>
       </div>

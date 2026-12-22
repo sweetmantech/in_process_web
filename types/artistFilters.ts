@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type {
   ChainFilter,
   ContentTypeFilter,
@@ -26,9 +27,13 @@ export type ArtistFiltersProps = {
   onDateToChange: (value: string) => void;
   onClearDateRange: () => void;
   onResetFilters: () => void;
+  layoutToggle?: ReactNode;
 };
 
-export type ArtistFiltersPanelProps = Omit<ArtistFiltersProps, "view" | "sort" | "onSortChange"> & {
+export type ArtistFiltersPanelProps = Omit<
+  ArtistFiltersProps,
+  "view" | "sort" | "onSortChange" | "layoutToggle"
+> & {
   activeFilterCount: number;
 };
 

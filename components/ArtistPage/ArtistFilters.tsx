@@ -27,6 +27,7 @@ const ArtistFilters = ({
   onDateToChange,
   onClearDateRange,
   onResetFilters,
+  layoutToggle,
 }: ArtistFiltersProps) => {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -84,6 +85,8 @@ const ArtistFilters = ({
               )}
             />
           </button>
+
+          {layoutToggle}
         </div>
       </div>
 

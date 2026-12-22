@@ -45,7 +45,7 @@ const ArtistFilters = ({
 
   return (
     <div className="w-full">
-      <div className="flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#1a1a18]/12">
+      <div className="flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#1a1a18]/15">
         <ProfileViewTabs active={view} />
 
         <div className="flex items-center gap-4 pb-3">

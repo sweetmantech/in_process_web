@@ -20,5 +20,6 @@ export const toTimelineMoment = (transfer: CollectorTransfer): TimelineMoment =>
     metadata: metadata ?? undefined,
     sale: sale ?? null,
     comments: transfer.moment.comments ?? 0,
+    collection: { name: collection.name ?? null },
   };
 };

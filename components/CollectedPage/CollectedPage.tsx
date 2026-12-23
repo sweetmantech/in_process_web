@@ -4,22 +4,21 @@ import { useState } from "react";
 import { Address } from "viem";
 import ProfileProvider from "@/providers/ProfileProvider";
 import ProfileWithStats from "@/components/ProfileWithStats";
+import LayoutToggle from "@/components/ArtistPage/LayoutToggle";
+import CollectDrawer from "@/components/HomePage/CollectDrawer";
+import CommentDrawer from "@/components/HomePage/CommentDrawer";
 import CollectedToolbar from "./CollectedToolbar";
-import CollectedCard from "./CollectedCard";
+import CollectedMomentsGrid from "./CollectedMomentsGrid";
+import CollectedMomentsList from "./CollectedMomentsList";
 import { useCollectingStats } from "@/hooks/useCollectingStats";
 import { useCollectorTransfers } from "@/hooks/useCollectorTransfers";
-import FetchMore from "@/components/FetchMore";
+import { useTimelineLayout } from "@/hooks/useTimelineLayout";
 import { formatStatValue } from "@/lib/stats/formatStatValue";
-import { useMasonryColumns } from "@/hooks/useMasonryColumns";
-import { useFeedScroll } from "@/hooks/useFeedScroll";
-import { GRID_PRE_MOUNT_COLUMN_CLASSES } from "@/lib/masonry/preMountColumns";
-import { cn } from "@/lib/utils";
 import type { ContentTypeFilter } from "@/lib/timeline/timelineFilters";
 import type { AnalyticsContentType } from "@/types/timeline";
 
-const RENDER_PAGE_SIZE = 30;
-
 const CollectedPageContent = ({ address }: { address: Address }) => {
+  const { layout, setLayout } = useTimelineLayout();
   const [contentTypeFilter, setContentTypeFilter] = useState<ContentTypeFilter>("All");
   const contentType =
     contentTypeFilter === "All" ? undefined : (contentTypeFilter as AnalyticsContentType);
@@ -32,13 +31,6 @@ const CollectedPageContent = ({ address }: { address: Address }) => {
     hasNextPage,
     fetchMore,
   } = useCollectorTransfers(address, contentType);
-
-  const {
-    visibleMoments: visibleTransfers,
-    hasMore,
-    sentinelRef,
-  } = useFeedScroll(transfers, RENDER_PAGE_SIZE);
-  const { columns, isPreMount } = useMasonryColumns(visibleTransfers);
 
   const showStatsLoading = isStatsLoading && !collectingStats;
   const showCountLoading = isTransfersLoading && collectedCount == null;
@@ -66,7 +58,13 @@ const CollectedPageContent = ({ address }: { address: Address }) => {
       <div className="relative grow px-[18px] pb-[30px] pt-[22px] md:px-10 md:pb-11 xl:px-14 2xl:px-20 3xl:px-28">
         <ProfileWithStats
           stats={stats}
-          toolbar={<CollectedToolbar active={contentTypeFilter} onChange={setContentTypeFilter} />}
+          toolbar={
+            <CollectedToolbar
+              active={contentTypeFilter}
+              onChange={setContentTypeFilter}
+              layoutToggle={<LayoutToggle layout={layout} onChange={setLayout} />}
+            />
+          }
         />
         {isTransfersLoading ? (
           <div className="py-16 text-center font-archivo text-sm text-[#8a8578]">
@@ -76,31 +74,22 @@ const CollectedPageContent = ({ address }: { address: Address }) => {
           <div className="py-16 text-center font-archivo text-sm text-[#8a8578]">
             No collected moments yet.
           </div>
+        ) : layout === "list" ? (
+          <CollectedMomentsList
+            transfers={transfers}
+            hasNextPage={hasNextPage}
+            fetchMore={fetchMore}
+          />
         ) : (
-          <>
-            <div className="flex w-full gap-3 md:gap-3.5">
-              {columns.map((columnTransfers, columnIndex) => (
-                <div
-                  key={columnIndex}
-                  className={cn(
-                    "flex min-w-0 flex-1 flex-col",
-                    isPreMount && GRID_PRE_MOUNT_COLUMN_CLASSES[columnIndex]
-                  )}
-                >
-                  {columnTransfers.map((transfer) => (
-                    <CollectedCard key={transfer.id} transfer={transfer} />
-                  ))}
-                </div>
-              ))}
-            </div>
-            {hasMore ? (
-              <div ref={sentinelRef} className="h-px" />
-            ) : (
-              hasNextPage && <FetchMore fetchMore={fetchMore} />
-            )}
-          </>
+          <CollectedMomentsGrid
+            transfers={transfers}
+            hasNextPage={hasNextPage}
+            fetchMore={fetchMore}
+          />
         )}
       </div>
+      <CollectDrawer />
+      <CommentDrawer />
     </div>
   );
 };

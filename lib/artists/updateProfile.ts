@@ -9,6 +9,7 @@ export interface UpdateProfileInput {
   instagram?: string;
   x?: string;
   telegram?: string;
+  avatar?: string;
 }
 
 const updateProfile = async ({
@@ -19,6 +20,7 @@ const updateProfile = async ({
   instagram,
   x,
   telegram,
+  avatar,
 }: UpdateProfileInput) => {
   const res = await fetch(`${IN_PROCESS_API}/profile`, {
     method: "POST",
@@ -33,6 +35,7 @@ const updateProfile = async ({
       instagram,
       x,
       telegram,
+      avatar,
     }),
   });
 

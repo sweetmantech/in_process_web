@@ -18,6 +18,7 @@ export interface ArtistProfile {
   instagram: string | null;
   x: string | null;
   telegram: string | null;
+  avatar?: string | null;
   phone?: ArtistProfilePhone;
 }
 

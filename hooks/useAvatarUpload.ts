@@ -4,7 +4,6 @@ import { useProfileProvider } from "@/providers/ProfileProvider";
 import { useAuthorizationProvider } from "@/providers/AuthorizationProvider";
 import updateProfile from "@/lib/artists/updateProfile";
 import { uploadToSupabase } from "@/lib/supabase/storage/uploadToSupabase";
-import { uploadUrlToArweave } from "@/lib/arweave/uploadUrlToArweave";
 import { resizeAvatarImage } from "@/lib/avatar/resizeAvatarImage";
 import { AVATAR_ACCEPT, AVATAR_MAX_BYTES } from "@/lib/avatar/avatarConsts";
 
@@ -48,9 +47,7 @@ export const useAvatarUpload = () => {
     }
     return run(async () => {
       const resized = await resizeAvatarImage(file);
-      const supabaseUrl = await uploadToSupabase(resized);
-      const arweaveUri = await uploadUrlToArweave(supabaseUrl, await getAuthHeaders());
-      await saveAvatar(arweaveUri);
+      await saveAvatar(await uploadToSupabase(resized));
     });
   };
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useArtistProfile } from "./useArtistProfile";
 import { Address } from "viem";
 import truncateAddress from "@/lib/utils/truncateAddress";
+import { getFetchableUrl } from "@/lib/protocolSdk/ipfs/gateway";
 
 const useProfile = (artistAddress?: Address) => {
   const { data, isLoading, refetch } = useArtistProfile(artistAddress);
@@ -57,6 +58,7 @@ const useProfile = (artistAddress?: Address) => {
 
   return {
     userId: data?.id,
+    avatarUrl: getFetchableUrl(data?.avatar),
     displayName,
     username,
     setUserName,

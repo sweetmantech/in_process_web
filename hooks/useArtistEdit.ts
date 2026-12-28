@@ -16,6 +16,7 @@ const useArtistEdit = (
   const bioRef = useRef(null) as any;
   const statusRef = useRef(null) as any;
   const socialRef = useRef(null) as any;
+  const avatarRef = useRef<HTMLDivElement>(null);
 
   const searchParams = useSearchParams();
   const [isEditing, setIsEditing] = useState<boolean>(false);
@@ -39,7 +40,8 @@ const useArtistEdit = (
         usernameRef.current.contains(e.target) ||
         bioRef.current.contains(e.target) ||
         statusRef.current.contains(e.target) ||
-        socialRef.current.contains(e.target)
+        socialRef.current.contains(e.target) ||
+        avatarRef.current?.contains(e.target as Node)
       )
         return;
       setSaving(true);
@@ -70,6 +72,7 @@ const useArtistEdit = (
     bioRef,
     statusRef,
     socialRef,
+    avatarRef,
     isEditable,
     isEditing,
     toggleEditing,

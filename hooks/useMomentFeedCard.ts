@@ -4,6 +4,7 @@ import { TimelineMoment } from "@/types/moment";
 import { supportsMomentComments } from "@/lib/moment/supportsMomentComments";
 import { formatSalePriceLabel } from "@/lib/moment/formatSalePriceLabel";
 import { isMomentSoldOut } from "@/lib/moment/isMomentSoldOut";
+import { isInProcessCollectable } from "@/lib/moment/isInProcessCollectable";
 import { useMobileDrawersProvider } from "@/providers/MobileDrawersProvider";
 import { useUserProvider } from "@/providers/UserProvider";
 import { useMomentClick } from "@/hooks/useMomentClick";
@@ -17,7 +18,9 @@ export const useMomentFeedCard = (moment: TimelineMoment) => {
   const { isPrepared } = useUserProvider();
   const { handleMomentClick, data: metadata } = useMomentClick(moment);
   const { sale } = moment;
-  const isSoldOut = isMomentSoldOut(sale, moment.sold_out);
+  const isSoldOut =
+    !isInProcessCollectable(moment.protocol, moment.chain_id) ||
+    isMomentSoldOut(sale, moment.sold_out);
   const commentCount = moment.comments ?? 0;
   const showComments = supportsMomentComments({
     protocol: moment.protocol,

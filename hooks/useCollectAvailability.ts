@@ -1,14 +1,13 @@
-import { CHAIN_ID, IS_TESTNET } from "@/lib/consts";
+import { IS_TESTNET } from "@/lib/consts";
+import { isInProcessCollectable } from "@/lib/moment/isInProcessCollectable";
 import { useMomentProvider } from "@/providers/MomentProvider";
 import { useSmartAccountProvider } from "@/providers/SmartWalletAccountProvider";
-import { Protocol } from "@/types/moment";
 
 const useCollectAvailability = () => {
   const { soldOut, isSaleActive, protocol, moment } = useMomentProvider();
   const { isLoading: isSmartWalletLoading } = useSmartAccountProvider();
 
-  const isInProcess = protocol === Protocol.InProcess;
-  const isInProcessOnChain = isInProcess && moment.chainId === CHAIN_ID;
+  const isInProcessOnChain = isInProcessCollectable(protocol, moment.chainId);
   const effectiveSoldOut = IS_TESTNET ? false : soldOut;
   const isWalletLoading = isSmartWalletLoading;
   const isCollectDisabled =

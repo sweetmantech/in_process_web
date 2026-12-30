@@ -1,23 +1,35 @@
 "use client";
 
-import { ImagePlus, Loader2 } from "lucide-react";
+import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import Image from "@/components/Image";
-import type { Ref } from "react";
-import { useAvatarUpload } from "@/hooks/useAvatarUpload";
+import type { ChangeEvent, Ref } from "react";
 import { AVATAR_ACCEPT } from "@/lib/avatar/avatarConsts";
 
 interface AvatarEditorProps {
   avatarUrl?: string | null;
   name: string;
-  refetch: () => Promise<unknown>;
+  isUploading?: boolean;
+  onSelect: (file: File) => void;
+  onRemove: () => void;
   containerRef?: Ref<HTMLDivElement>;
 }
 
-const AvatarEditor = ({ avatarUrl, name, refetch, containerRef }: AvatarEditorProps) => {
-  const { isUploading, onFileChange, removeAvatar } = useAvatarUpload(refetch);
+const AvatarEditor = ({
+  avatarUrl,
+  name,
+  isUploading = false,
+  onSelect,
+  onRemove,
+  containerRef,
+}: AvatarEditorProps) => {
+  const onFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (file) onSelect(file);
+  };
 
   return (
-    <div ref={containerRef} className="flex shrink-0 flex-col items-center gap-1">
+    <div ref={containerRef} className="relative shrink-0">
       <label
         aria-label={avatarUrl ? "Change avatar" : "Upload avatar"}
         className="relative flex size-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-[rgba(28,26,23,0.3)] bg-[#f1eee7] text-[#8a8578] md:size-[72px]"
@@ -43,10 +55,11 @@ const AvatarEditor = ({ avatarUrl, name, refetch, containerRef }: AvatarEditorPr
       {avatarUrl && !isUploading ? (
         <button
           type="button"
-          onClick={removeAvatar}
-          className="font-archivo text-[11px] text-[#8a8578] underline underline-offset-2 hover:text-[#1c1a17]"
+          aria-label="Remove avatar"
+          onClick={onRemove}
+          className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-500 shadow-sm hover:bg-red-100 hover:text-red-600"
         >
-          Remove
+          <Trash2 className="size-3" strokeWidth={2} />
         </button>
       ) : null}
     </div>

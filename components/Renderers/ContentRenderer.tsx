@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import useMediaContent from "@/hooks/useMediaContent";
 import PdfContent from "./PdfContent";
 import AudioContent from "./AudioContent";
@@ -11,9 +12,10 @@ import GlbContent from "./GlbContent";
 import { MomentMetadata, MomentVideo } from "@/types/moment";
 import { getYoutubeVideoId } from "@/lib/url/getYoutubeVideoId";
 import YoutubeContent from "./YoutubeContent";
-import CarouselContent from "./CarouselContent";
 import { useCarouselItems } from "@/hooks/useCarouselItems";
 import { isModelGltfMime } from "@/lib/media/isModelGltfMime";
+
+const CarouselContent = dynamic(() => import("./CarouselContent"));
 
 interface ContentRendererProps {
   metadata?: MomentMetadata;

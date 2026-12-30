@@ -1,11 +1,13 @@
+import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import { useAudioProvider } from ".";
 import Image from "@/components/Image";
 import getStreamingUrl from "@/lib/media/getStreamingUrl";
 import Controls from "./Controls";
 import DiscPlaceholder from "./DiscPlaceholder";
-import ThumbnailUpload from "../MetadataCreation/ThumbnailUpload";
 import { cn } from "@/lib/utils";
+
+const ThumbnailUpload = dynamic(() => import("../MetadataCreation/ThumbnailUpload"));
 
 interface AudioPlayerProps {
   thumbnailUrl?: string;

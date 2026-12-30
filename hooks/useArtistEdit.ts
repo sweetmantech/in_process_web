@@ -5,12 +5,24 @@ import useProfile from "./useProfile";
 import useArtistEditable from "./useArtistEditable";
 import updateProfile from "@/lib/artists/updateProfile";
 import { useAuthorizationProvider } from "@/providers/AuthorizationProvider";
+import { uploadAvatarFile } from "@/lib/avatar/uploadAvatarFile";
+import { toast } from "sonner";
 
 const useArtistEdit = (
   artistProfile: ReturnType<typeof useProfile>,
   artistAddress: Address | undefined
 ) => {
-  const { setSaving, username, bio, instagram, telegram, twitter } = artistProfile;
+  const {
+    setSaving,
+    username,
+    bio,
+    instagram,
+    telegram,
+    twitter,
+    pendingAvatar,
+    resetPendingAvatar,
+    refetch,
+  } = artistProfile;
   const { getAuthHeaders } = useAuthorizationProvider();
   const usernameRef = useRef(null) as any;
   const bioRef = useRef(null) as any;
@@ -46,6 +58,8 @@ const useArtistEdit = (
         return;
       setSaving(true);
       try {
+        const avatar =
+          pendingAvatar instanceof File ? await uploadAvatarFile(pendingAvatar) : pendingAvatar;
         await updateProfile({
           authHeaders: await getAuthHeaders(),
           username,
@@ -53,11 +67,16 @@ const useArtistEdit = (
           instagram,
           x: twitter,
           telegram,
+          avatar: avatar ?? undefined,
         });
+        if (avatar !== null) await refetch();
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Failed to update profile");
       } finally {
         setTimeout(() => {
           toggleEditing();
           setSaving(false);
+          resetPendingAvatar();
         }, 500);
       }
     };
@@ -65,7 +84,7 @@ const useArtistEdit = (
     document.addEventListener("mousedown", handleMouseDown);
 
     return () => document.removeEventListener("mousedown", handleMouseDown);
-  }, [isEditing, twitter, instagram, telegram, bio, username]);
+  }, [isEditing, twitter, instagram, telegram, bio, username, pendingAvatar]);
 
   return {
     usernameRef,

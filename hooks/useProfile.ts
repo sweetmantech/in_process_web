@@ -3,6 +3,7 @@ import { useArtistProfile } from "./useArtistProfile";
 import { Address } from "viem";
 import truncateAddress from "@/lib/utils/truncateAddress";
 import { getFetchableUrl } from "@/lib/protocolSdk/ipfs/gateway";
+import { usePendingAvatar } from "./usePendingAvatar";
 
 const useProfile = (artistAddress?: Address) => {
   const { data, isLoading, refetch } = useArtistProfile(artistAddress);
@@ -15,6 +16,10 @@ const useProfile = (artistAddress?: Address) => {
   const [telegram, setTelegram] = useState(data?.telegram || "");
   const [phoneNumber, setPhoneNumber] = useState<string>(data?.phone?.phone_number ?? "");
   const [phoneVerified, setPhoneVerified] = useState<boolean>(data?.phone?.verified ?? false);
+  const pendingAvatarState = usePendingAvatar();
+  const { pendingAvatar, pendingAvatarPreview, resetPendingAvatar } = pendingAvatarState;
+  const avatarUrl = getFetchableUrl(data?.avatar);
+  const displayedAvatarUrl = pendingAvatar === "" ? null : pendingAvatarPreview || avatarUrl;
 
   useEffect(() => {
     if (data) {
@@ -42,9 +47,10 @@ const useProfile = (artistAddress?: Address) => {
       bio !== (data.bio || "") ||
       twitter !== (data.x || "") ||
       instagram !== (data.instagram || "") ||
-      telegram !== (data.telegram || "")
+      telegram !== (data.telegram || "") ||
+      pendingAvatar !== null
     );
-  }, [data, username, handle, bio, twitter, instagram, telegram]);
+  }, [data, username, handle, bio, twitter, instagram, telegram, pendingAvatar]);
 
   const discard = () => {
     if (!data) return;
@@ -54,11 +60,14 @@ const useProfile = (artistAddress?: Address) => {
     setTwitter(data.x || "");
     setInstagram(data.instagram || "");
     setTelegram(data.telegram || "");
+    resetPendingAvatar();
   };
 
   return {
     userId: data?.id,
-    avatarUrl: getFetchableUrl(data?.avatar),
+    avatarUrl,
+    displayedAvatarUrl,
+    ...pendingAvatarState,
     displayName,
     username,
     setUserName,

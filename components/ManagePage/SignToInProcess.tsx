@@ -1,12 +1,12 @@
 import { useMiniAppProvider } from "@/providers/MiniAppProvider";
 import { config } from "@/providers/WagmiProvider";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { useConnect } from "wagmi";
 
 const SignToInProcess = () => {
   const { connect } = useConnect();
   const { isMiniApp } = useMiniAppProvider();
-  const { login } = usePrivy();
+  const { login } = useAuthSession();
 
   const handleSign = () => {
     if (isMiniApp) {

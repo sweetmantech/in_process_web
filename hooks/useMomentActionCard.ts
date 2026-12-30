@@ -21,7 +21,7 @@ const useMomentActionCard = () => {
   const { isLoading, metadata, saleConfig, owner } = useMomentProvider();
   const { data: artistProfile } = useArtistProfile(owner || undefined);
   const { isCollectDisabled, collectCtaLabel } = useCollectAvailability();
-  const { isPrepared } = useUserProvider();
+  const { runWhenPrepared } = useUserProvider();
   const { balanceOf } = useBalanceOf();
   const { share } = useShareMoment();
   const { download } = useDownload(metadata);
@@ -31,8 +31,7 @@ const useMomentActionCard = () => {
 
   const handleCollect = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    if (!isPrepared()) return;
-    setIsOpenCommentModal(true);
+    runWhenPrepared(() => setIsOpenCommentModal(true));
   };
 
   const handleCopyLink = async () => {

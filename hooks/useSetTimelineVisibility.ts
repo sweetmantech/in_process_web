@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { toast } from "sonner";
 import { useMomentProvider } from "@/providers/MomentProvider";
 import { setSale } from "@/lib/moment/setSale";
@@ -9,7 +9,7 @@ import { isPermissionError } from "@/lib/errors/isPermissionError";
 
 const useSetTimelineVisibility = () => {
   const { moment, saleConfig } = useMomentProvider();
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const [timelineAt, setTimelineAt] = useState<Date>(new Date());
   const [currentSaleStart, setCurrentSaleStart] = useState<number | undefined>();
   const [showPermissionModal, setShowPermissionModal] = useState(false);

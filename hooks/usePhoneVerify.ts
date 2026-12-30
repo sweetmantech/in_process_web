@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { toast } from "sonner";
 import { verifyPhoneNumber } from "@/lib/phones/verifyPhoneNumber";
 import { useUserProvider } from "@/providers/UserProvider";
@@ -9,7 +9,7 @@ import { normalizeUsPhoneNumber } from "@/lib/phones/normalizeUsPhoneNumber";
 export const usePhoneVerify = () => {
   const [phoneNumber, setPhoneNumber] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
   const { refetch, phoneVerified } = useUserProvider();
   const [status, setStatus] = useState<PHONE_VERIFICATION_STATUS>(

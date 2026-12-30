@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { toast } from "sonner";
 import { useMomentProvider } from "@/providers/MomentProvider";
 import { useMetadataFormProvider } from "@/providers/MetadataFormProvider";
@@ -12,7 +12,7 @@ const useManageSplits = () => {
   const { moment, fetchMomentData } = useMomentProvider();
   const { isSplit } = useIsSplitContract();
   const { form } = useMetadataFormProvider();
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const [isCreating, setIsCreating] = useState(false);
   const [showPermissionModal, setShowPermissionModal] = useState(false);
 

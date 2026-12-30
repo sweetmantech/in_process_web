@@ -1,16 +1,20 @@
-import { useWallets } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 
 const useConnectedWallet = () => {
-  const { wallets, ready } = useWallets();
+  const { wallets, walletsReady } = useAuthSession();
   const privyWallet =
-    ready && wallets ? wallets?.find((wallet) => wallet.walletClientType === "privy") : null;
+    walletsReady && wallets
+      ? wallets.find((wallet) => wallet.walletClientType === "privy")
+      : null;
   const externalWallet =
-    ready && wallets ? wallets?.find((wallet) => wallet.walletClientType !== "privy") : null;
+    walletsReady && wallets
+      ? wallets.find((wallet) => wallet.walletClientType !== "privy")
+      : null;
 
   return {
     externalWallet,
     privyWallet,
-    isPrivyReady: Boolean(ready && wallets),
+    isPrivyReady: Boolean(walletsReady && wallets),
   };
 };
 

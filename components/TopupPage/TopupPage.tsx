@@ -7,13 +7,13 @@ import { EthBalance } from "../Balances/EthBalance";
 import { Address } from "viem";
 import { Wallet } from "../Balances/Wallet";
 import { useSmartAccountProvider } from "@/providers/SmartWalletAccountProvider";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import TopupPageHeader from "./TopupPageHeader";
 import TopupPageSkeleton from "./TopupPageSkeleton";
 
 const TopupPage = () => {
   const { signedAddress, userReady } = useUserProvider();
-  const { ready } = usePrivy();
+  const { ready } = useAuthSession();
   const { smartWallet, isLoading, balance: usdcBalance, ethBalance } = useSmartAccountProvider();
 
   if (!ready) return <TopupPageSkeleton />;

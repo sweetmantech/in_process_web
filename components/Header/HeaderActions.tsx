@@ -6,14 +6,17 @@ import { DropdownMenu } from "./DropdownMenu";
 import { useLayoutProvider } from "@/providers/LayoutProvider";
 import NotificationButton from "@/components/NotificationButton";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
+import useAuthSession from "@/hooks/useAuthSession";
 
 const HeaderActions = () => {
   const { primaryWallet } = useWalletsProvider();
+  const { walletsReady, sessionHint } = useAuthSession();
   const { isOpenNavbar, toggleNavbar, isExpandedSearchInput } = useLayoutProvider();
+  const showLoggedInChrome = Boolean(primaryWallet) || (sessionHint && !walletsReady);
 
   return (
     <div className="flex items-center gap-3">
-      {primaryWallet && <NotificationButton />}
+      {showLoggedInChrome && <NotificationButton />}
       {!isExpandedSearchInput && (
         <div className="flex items-center gap-2.5 md:relative">
           <HeaderCreateButton />

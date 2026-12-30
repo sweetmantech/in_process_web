@@ -1,27 +1,17 @@
 import { useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
-import { useProfileProvider } from "@/providers/ProfileProvider";
 import { useAuthorizationProvider } from "@/providers/AuthorizationProvider";
 import updateProfile from "@/lib/artists/updateProfile";
 import { uploadToSupabase } from "@/lib/supabase/storage/uploadToSupabase";
 import { resizeAvatarImage } from "@/lib/avatar/resizeAvatarImage";
 import { AVATAR_ACCEPT, AVATAR_MAX_BYTES } from "@/lib/avatar/avatarConsts";
 
-export const useAvatarUpload = () => {
-  const { refetch, username, bio, instagram, telegram, twitter } = useProfileProvider();
+export const useAvatarUpload = (refetch: () => Promise<unknown>) => {
   const { getAuthHeaders } = useAuthorizationProvider();
   const [isUploading, setIsUploading] = useState(false);
 
   const saveAvatar = async (avatar: string) => {
-    await updateProfile({
-      authHeaders: await getAuthHeaders(),
-      username,
-      bio,
-      instagram,
-      x: twitter,
-      telegram,
-      avatar,
-    });
+    await updateProfile({ authHeaders: await getAuthHeaders(), avatar });
     await refetch();
   };
 

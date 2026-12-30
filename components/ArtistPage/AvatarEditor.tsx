@@ -2,22 +2,28 @@
 
 import { ImagePlus, Loader2 } from "lucide-react";
 import Image from "@/components/Image";
-import { useProfileProvider } from "@/providers/ProfileProvider";
+import type { Ref } from "react";
 import { useAvatarUpload } from "@/hooks/useAvatarUpload";
 import { AVATAR_ACCEPT } from "@/lib/avatar/avatarConsts";
 
-const AvatarEditor = () => {
-  const { avatarUrl, displayName, avatarRef } = useProfileProvider();
-  const { isUploading, onFileChange, removeAvatar } = useAvatarUpload();
+interface AvatarEditorProps {
+  avatarUrl?: string | null;
+  name: string;
+  refetch: () => Promise<unknown>;
+  containerRef?: Ref<HTMLDivElement>;
+}
+
+const AvatarEditor = ({ avatarUrl, name, refetch, containerRef }: AvatarEditorProps) => {
+  const { isUploading, onFileChange, removeAvatar } = useAvatarUpload(refetch);
 
   return (
-    <div ref={avatarRef} className="flex shrink-0 flex-col items-center gap-1">
+    <div ref={containerRef} className="flex shrink-0 flex-col items-center gap-1">
       <label
         aria-label={avatarUrl ? "Change avatar" : "Upload avatar"}
         className="relative flex size-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-[rgba(28,26,23,0.3)] bg-[#f1eee7] text-[#8a8578] md:size-[72px]"
       >
         {avatarUrl ? (
-          <Image src={avatarUrl} alt={displayName} fill sizes="72px" className="object-cover" />
+          <Image src={avatarUrl} alt={name} fill sizes="72px" className="object-cover" />
         ) : (
           <ImagePlus className="size-5" strokeWidth={1.5} />
         )}

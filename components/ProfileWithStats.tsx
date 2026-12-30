@@ -32,6 +32,8 @@ const ProfileWithStats = ({ stats, toolbar }: Props) => {
     bioRef,
     isEditable,
     avatarUrl,
+    avatarRef,
+    refetch,
   } = useProfileProvider();
 
   return (
@@ -41,7 +43,12 @@ const ProfileWithStats = ({ stats, toolbar }: Props) => {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
         <div className="flex min-w-0 flex-1 items-start gap-4 md:min-w-[280px] md:basis-[340px]">
           {isEditing ? (
-            <AvatarEditor />
+            <AvatarEditor
+              avatarUrl={avatarUrl}
+              name={displayName}
+              refetch={refetch}
+              containerRef={avatarRef}
+            />
           ) : (
             avatarUrl && !isLoading && <ProfileAvatar src={avatarUrl} name={displayName} />
           )}

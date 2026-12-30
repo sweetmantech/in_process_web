@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { createApiKey } from "@/lib/api-keys/createApiKey";
 import { fetchApiKeys } from "@/lib/api-keys/fetchApiKeys";
 import { deleteApiKey } from "@/lib/api-keys/deleteApiKey";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 
 interface UseApiKeyReturn {
   createApiKey: (keyName: string) => Promise<void>;
@@ -22,7 +22,7 @@ export default function useApiKey(): UseApiKeyReturn {
   const [showApiKeyModal, setShowApiKeyModal] = useState(false);
   const [apiKeys, setApiKeys] = useState<any[]>([]);
   const [loadingKeys, setLoadingKeys] = useState(true);
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const { primaryWallet } = useWalletsProvider();
 
   const createApiKeyHandler = async (keyName: string): Promise<void> => {

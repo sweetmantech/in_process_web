@@ -4,7 +4,7 @@ import connectEOA from "@/lib/wallets/connectEOA";
 import { signWalletConnectMessage } from "@/lib/wallets/signWalletConnectMessage";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 import { useAuthorizationProvider } from "@/providers/AuthorizationProvider";
-import { useConnectWallet } from "@privy-io/react-auth";
+import useConnectWallet from "@/hooks/useConnectWallet";
 import { useState } from "react";
 import { Address } from "viem";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 import { useMiniAppProvider } from "@/providers/MiniAppProvider";
 import { useUserProvider } from "@/providers/UserProvider";
@@ -12,21 +12,25 @@ import truncateAddress from "@/lib/utils/truncateAddress";
 export const useMobileUserDrawer = () => {
   const { toggleDrawer, closeDrawer, isDrawerOpen } = useMobileDrawersProvider();
   const { push } = useRouter();
-  const { logout, login } = usePrivy();
+  const { logout, login } = useAuthSession();
   const { primaryWallet } = useWalletsProvider();
   const { isMiniApp } = useMiniAppProvider();
-  const { username } = useUserProvider();
+  const { username, runWhenPrepared } = useUserProvider();
   const displayName = primaryWallet
     ? truncated(username || "", 14) || truncateAddress(primaryWallet)
     : null;
   const isOpen = isDrawerOpen("user");
 
   const toggle = () => {
-    if (!primaryWallet) {
-      login();
+    if (isMiniApp) {
+      if (!primaryWallet) {
+        login();
+        return;
+      }
+      toggleDrawer("user");
       return;
     }
-    toggleDrawer("user");
+    runWhenPrepared(() => toggleDrawer("user"));
   };
 
   const close = () => closeDrawer();

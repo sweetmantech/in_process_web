@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useMomentProvider } from "@/providers/MomentProvider";
 import { toast } from "sonner";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { getAddress, Address } from "viem";
 import { removeMomentAdmin } from "@/lib/moment/removeMomentAdmin";
 
 const useRemoveMomentAdmin = () => {
   const { moment } = useMomentProvider();
   const [isRemoving, setIsRemoving] = useState(false);
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
 
   const handleRemoveAdmin = async (adminAddresses: Address[]) => {
     try {

@@ -2,7 +2,7 @@ import { useMiniAppProvider } from "@/providers/MiniAppProvider";
 import { useRouter } from "next/navigation";
 import Divider from "./Divider";
 import { useLayoutProvider } from "@/providers/LayoutProvider";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 import { Clock, Settings, LogOut } from "lucide-react";
 import TopupMenuItem from "../Balances/TopupMenuItem";
@@ -14,7 +14,7 @@ export function DropdownMenu() {
   const { isMiniApp } = useMiniAppProvider();
   const { push } = useRouter();
   const { toggleNavbar } = useLayoutProvider();
-  const { logout } = usePrivy();
+  const { logout } = useAuthSession();
   const { primaryWallet } = useWalletsProvider();
 
   return (

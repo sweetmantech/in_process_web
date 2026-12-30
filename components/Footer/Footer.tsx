@@ -6,6 +6,7 @@ import { useRouter, usePathname } from "next/navigation";
 import NotificationButton from "@/components/NotificationButton";
 import { useMobileDrawersProvider } from "@/providers/MobileDrawersProvider";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
+import useAuthSession from "@/hooks/useAuthSession";
 import UserDrawer from "@/components/Footer/UserDrawer";
 import FeedbackDrawer from "@/components/Footer/FeedbackDrawer";
 import SearchDrawer from "@/components/ArtistSearch/SearchDrawer";
@@ -16,13 +17,15 @@ const Footer = () => {
   const pathname = usePathname();
   const { closeDrawer } = useMobileDrawersProvider();
   const { primaryWallet } = useWalletsProvider();
+  const { walletsReady, sessionHint } = useAuthSession();
   const isCreatePage = pathname.startsWith("/create");
   const isHomePage = pathname === "/";
+  const showLoggedInChrome = Boolean(primaryWallet) || (sessionHint && !walletsReady);
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[60] border-t border-[#EDEAE2] bg-white pb-[env(safe-area-inset-bottom,0px)]">
       <div className="relative flex h-[74px] items-center justify-between px-8">
-        {primaryWallet ? (
+        {showLoggedInChrome ? (
           <>
             <SearchDrawer />
             <NotificationButton onClick={closeDrawer} />

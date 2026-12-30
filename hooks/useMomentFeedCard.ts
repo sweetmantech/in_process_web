@@ -15,7 +15,7 @@ import truncateAddress from "@/lib/utils/truncateAddress";
 
 export const useMomentFeedCard = (moment: TimelineMoment) => {
   const { openCollect, openComment } = useMobileDrawersProvider();
-  const { isPrepared } = useUserProvider();
+  const { runWhenPrepared } = useUserProvider();
   const { handleMomentClick, data: metadata } = useMomentClick(moment);
   const { sale } = moment;
   const isSoldOut =
@@ -34,8 +34,7 @@ export const useMomentFeedCard = (moment: TimelineMoment) => {
   const momentHref = getMomentUrl(moment)?.href;
 
   const onCollect = () => {
-    if (!isPrepared()) return;
-    openCollect(moment);
+    runWhenPrepared(() => openCollect(moment));
   };
 
   const onCommentClick = () => {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMomentProvider } from "@/providers/MomentProvider";
 import { toast } from "sonner";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { getAddress } from "viem";
 import { addMomentAdmin } from "@/lib/moment/addMomentAdmin";
 import { resolveAddressOrEns } from "@/lib/ens/resolveAddressOrEns";
@@ -12,7 +12,7 @@ const useAddMomentAdmin = () => {
   const [newAdminAddress, setNewAdminAddress] = useState("");
   const [isAdding, setIsAdding] = useState(false);
   const [showPermissionModal, setShowPermissionModal] = useState(false);
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
 
   const handleAddAdmin = async () => {
     try {

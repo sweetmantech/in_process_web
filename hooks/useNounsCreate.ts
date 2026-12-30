@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { useConnectWallet } from "@privy-io/react-auth";
+import useConnectWallet from "@/hooks/useConnectWallet";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 import { useMetadataUploadProvider } from "@/providers/MetadataUploadProvider";
 import { useMetadataFormProvider } from "@/providers/MetadataFormProvider";

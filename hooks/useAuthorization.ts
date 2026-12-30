@@ -1,9 +1,9 @@
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { useMiniAppProvider } from "@/providers/MiniAppProvider";
 import { getFarcasterToken } from "@/lib/auth/getFarcasterToken";
 
 const useAuthorization = () => {
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const { isMiniApp } = useMiniAppProvider();
 
   const getAuthHeaders = async (): Promise<HeadersInit> => {

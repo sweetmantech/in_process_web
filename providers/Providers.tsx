@@ -1,7 +1,7 @@
 "use client";
 
 import React, { ReactNode } from "react";
-import PrivyProvider from "./PrivyProvider";
+import { AuthSessionProvider } from "./AuthSessionProvider";
 import { WagmiProvider } from "./WagmiProvider";
 import UserProvider from "./UserProvider";
 import WalletsProvider from "./WalletsProvider";
@@ -18,7 +18,7 @@ interface ProvidersProps {
 export function Providers({ children }: ProvidersProps): React.ReactElement {
   return (
     <WagmiProvider>
-      <PrivyProvider>
+      <AuthSessionProvider>
         <MiniAppProvider>
           <UserProvider>
             <AuthorizationProvider>
@@ -32,7 +32,7 @@ export function Providers({ children }: ProvidersProps): React.ReactElement {
             </AuthorizationProvider>
           </UserProvider>
         </MiniAppProvider>
-      </PrivyProvider>
+      </AuthSessionProvider>
     </WagmiProvider>
   );
 }

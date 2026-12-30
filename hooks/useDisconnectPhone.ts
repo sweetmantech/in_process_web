@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { disconnectPhone } from "@/lib/phones/disconnectPhone";
 import { useUserProvider } from "@/providers/UserProvider";
 import { usePhoneVerificationProvider } from "@/providers/PhoneVerificationProvider";
@@ -8,7 +8,7 @@ import { PHONE_VERIFICATION_STATUS } from "@/types/phone";
 
 const useDisconnectPhone = () => {
   const [isDisconnecting, setIsDisconnecting] = useState(false);
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const { refetch } = useUserProvider();
   const { setStatus } = usePhoneVerificationProvider();
 

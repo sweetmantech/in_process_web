@@ -1,12 +1,12 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { fetchEmails } from "@/lib/admin/fetchEmails";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 
 const LIMIT = 20;
 
 export function useEmails() {
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const { primaryWallet } = useWalletsProvider();
 
   return useInfiniteQuery({

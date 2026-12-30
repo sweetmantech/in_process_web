@@ -1,9 +1,9 @@
 "use client";
 
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 
 const SignInButton = () => {
-  const { login, ready } = usePrivy();
+  const { login, ready } = useAuthSession();
 
   if (!ready) return null;
 

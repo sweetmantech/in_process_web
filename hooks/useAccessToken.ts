@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { toast } from "sonner";
 import getTokenExpiry from "@/lib/auth/getTokenExpiry";
 
 const useAccessToken = () => {
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const [expiresAt, setExpiresAt] = useState<Date | null>(null);
 
   const copyAccessToken = async () => {

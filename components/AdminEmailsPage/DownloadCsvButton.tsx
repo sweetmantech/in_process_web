@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { fetchAllEmails } from "@/lib/admin/fetchAllEmails";
 import { downloadEmailsCsv } from "@/lib/admin/downloadEmailsCsv";
 
 const DownloadCsvButton = () => {
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleClick = async () => {

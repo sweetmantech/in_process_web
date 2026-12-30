@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { formatEther, formatUnits, parseEther, parseUnits } from "viem";
 import { toast } from "sonner";
 import { useMomentProvider } from "@/providers/MomentProvider";
@@ -12,7 +12,7 @@ import saleStartToDate from "@/lib/moment/saleStartToDate";
 
 const useSetSale = () => {
   const { moment, saleConfig: sale } = useMomentProvider();
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const [saleStart, setSaleStart] = useState<Date>(new Date());
   const [saleEnd, setSaleEnd] = useState<Date | undefined>(undefined);
   const [priceInput, setPriceInput] = useState<string>("");

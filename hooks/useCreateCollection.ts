@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { Address } from "viem";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 import { toast } from "sonner";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 import { useCollectionsProvider } from "@/providers/CollectionsProvider";
@@ -12,7 +12,7 @@ import useCreateCollectionParameters from "./useCreateCollectionParameters";
 export const useCreateCollection = () => {
   const [isCreating, setIsCreating] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
   const { primaryWallet } = useWalletsProvider();
   const { setSelectedCollection } = useCollectionsProvider();
   const { name, imageFile, resetForm } = useMetadataFormProvider();

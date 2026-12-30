@@ -4,11 +4,11 @@ import { Fragment } from "react";
 import ApiKeyManager from "./ApiKeyManager";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 import SignToInProcess from "../ManagePage/SignToInProcess";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 
 const ApiKeyPage = () => {
   const { primaryWallet } = useWalletsProvider();
-  const { ready } = usePrivy();
+  const { ready } = useAuthSession();
 
   if (!ready) return <Fragment />;
   if (!primaryWallet) return <SignToInProcess />;

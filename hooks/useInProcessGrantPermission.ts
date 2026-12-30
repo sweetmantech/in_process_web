@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ConnectedWallet, useConnectWallet } from "@privy-io/react-auth";
+import useConnectWallet from "@/hooks/useConnectWallet";
+import type { AuthWallet } from "@/providers/AuthSessionProvider";
 import useConnectedWallet from "./useConnectedWallet";
 import useOperationalSmartWallet from "./useOperationalSmartWallet";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
@@ -25,7 +26,7 @@ const useInProcessGrantPermission = (
   const [isGranting, setIsGranting] = useState(false);
 
   const sendGrantTransaction = async (
-    wallet: Pick<ConnectedWallet, "address" | "switchChain" | "getEthereumProvider">
+    wallet: Pick<AuthWallet, "address" | "switchChain" | "getEthereumProvider">
   ) => {
     if (!contractAddress) {
       toast.error("Contract data not available");

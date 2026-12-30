@@ -1,10 +1,10 @@
 import { downloadMomentContent } from "@/lib/moment/downloadMomentContent";
 import { MomentMetadata } from "@/types/moment";
 import { useMutation } from "@tanstack/react-query";
-import { usePrivy } from "@privy-io/react-auth";
+import useAuthSession from "@/hooks/useAuthSession";
 
 const useDownload = (metadata?: MomentMetadata | null) => {
-  const { getAccessToken } = usePrivy();
+  const { getAccessToken } = useAuthSession();
 
   const mutation = useMutation({
     mutationFn: async () => {

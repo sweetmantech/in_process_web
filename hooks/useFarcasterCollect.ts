@@ -1,11 +1,5 @@
 import { Address, erc20Abi, parseUnits } from "viem";
-import {
-  useSendTransaction,
-  useWriteContract,
-  usePublicClient,
-  useChainId,
-  useSwitchChain,
-} from "wagmi";
+import useFarcasterWallet from "./useFarcasterWallet";
 import { toast } from "sonner";
 import { CHAIN_ID, USDC_ADDRESS } from "@/lib/consts";
 import { Moment, MomentSaleConfig, MomentType } from "@/types/moment";
@@ -23,11 +17,13 @@ type CollectWithFarcasterWalletParams = {
 };
 
 const useFarcasterCollect = () => {
-  const { mutateAsync: sendTransactionAsync } = useSendTransaction();
-  const { mutateAsync: writeContractAsync } = useWriteContract();
-  const { mutateAsync: switchChainAsync } = useSwitchChain();
-  const publicClient = usePublicClient({ chainId: CHAIN_ID });
-  const chainId = useChainId();
+  const {
+    sendTransactionAsync,
+    writeContractAsync,
+    switchChainAsync,
+    publicClient,
+    chainId,
+  } = useFarcasterWallet();
 
   const ensureChain = async () => {
     if (chainId === CHAIN_ID) return;

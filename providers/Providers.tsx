@@ -2,7 +2,8 @@
 
 import React, { ReactNode } from "react";
 import { AuthSessionProvider } from "./AuthSessionProvider";
-import { WagmiProvider } from "./WagmiProvider";
+import QueryProvider from "./QueryProvider";
+import { FarcasterWalletProvider } from "./FarcasterWalletProvider";
 import UserProvider from "./UserProvider";
 import WalletsProvider from "./WalletsProvider";
 import AuthorizationProvider from "./AuthorizationProvider";
@@ -17,22 +18,24 @@ interface ProvidersProps {
 
 export function Providers({ children }: ProvidersProps): React.ReactElement {
   return (
-    <WagmiProvider>
+    <QueryProvider>
       <AuthSessionProvider>
         <MiniAppProvider>
-          <UserProvider>
-            <AuthorizationProvider>
-              <WalletsProvider>
-                <SmartWalletAccountProvider>
-                  <NotificationsProvider>
-                    <LayoutProvider>{children}</LayoutProvider>
-                  </NotificationsProvider>
-                </SmartWalletAccountProvider>
-              </WalletsProvider>
-            </AuthorizationProvider>
-          </UserProvider>
+          <FarcasterWalletProvider>
+            <UserProvider>
+              <AuthorizationProvider>
+                <WalletsProvider>
+                  <SmartWalletAccountProvider>
+                    <NotificationsProvider>
+                      <LayoutProvider>{children}</LayoutProvider>
+                    </NotificationsProvider>
+                  </SmartWalletAccountProvider>
+                </WalletsProvider>
+              </AuthorizationProvider>
+            </UserProvider>
+          </FarcasterWalletProvider>
         </MiniAppProvider>
       </AuthSessionProvider>
-    </WagmiProvider>
+    </QueryProvider>
   );
 }

@@ -1,18 +1,15 @@
 import { useMiniAppProvider } from "@/providers/MiniAppProvider";
-import { config } from "@/providers/WagmiProvider";
 import useAuthSession from "@/hooks/useAuthSession";
-import { useConnect } from "wagmi";
+import useFarcasterWallet from "@/hooks/useFarcasterWallet";
 
 const SignToInProcess = () => {
-  const { connect } = useConnect();
+  const { connect } = useFarcasterWallet();
   const { isMiniApp } = useMiniAppProvider();
   const { login } = useAuthSession();
 
   const handleSign = () => {
     if (isMiniApp) {
-      connect({
-        connector: config.connectors[0],
-      });
+      connect();
       return;
     }
 

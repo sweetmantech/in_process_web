@@ -3,8 +3,7 @@
 import Image from "@/components/Image";
 import truncateAddress from "@/lib/utils/truncateAddress";
 import { useMiniAppProvider } from "@/providers/MiniAppProvider";
-import { config } from "@/providers/WagmiProvider";
-import { useAccount, useConnect } from "wagmi";
+import useFarcasterWallet from "@/hooks/useFarcasterWallet";
 import { useLayoutProvider } from "@/providers/LayoutProvider";
 import truncated from "@/lib/utils/truncated";
 
@@ -13,8 +12,7 @@ interface WarpcastButtonProps {
 }
 export function WarpcastButton({ className = "" }: WarpcastButtonProps) {
   const { context } = useMiniAppProvider();
-  const { isConnected, address } = useAccount();
-  const { connect } = useConnect();
+  const { isConnected, address, connect } = useFarcasterWallet();
   const { toggleNavbar, isOpenNavbar } = useLayoutProvider();
 
   const handleClick = async () => {
@@ -22,7 +20,7 @@ export function WarpcastButton({ className = "" }: WarpcastButtonProps) {
       toggleNavbar();
       return;
     }
-    connect({ connector: config.connectors[0] });
+    connect();
   };
 
   return (

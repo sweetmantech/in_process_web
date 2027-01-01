@@ -6,7 +6,7 @@ import loginWithOtp from "@/lib/oauth/loginWithOtp";
 import { useUserProvider } from "@/providers/UserProvider";
 import connectEOA from "@/lib/wallets/connectEOA";
 import { buildWalletConnectMessage } from "@/lib/wallets/buildWalletConnectMessage";
-import { useWalletClient } from "wagmi";
+import useFarcasterWallet from "@/hooks/useFarcasterWallet";
 import { Address } from "viem";
 import { useWalletsProvider } from "@/providers/WalletsProvider";
 
@@ -19,7 +19,7 @@ export const useEmailVerify = () => {
     EMAIL_VERIFICATION_STATUS.ENTER_EMAIL
   );
   const { signedAddress: farcasterAddress } = useUserProvider();
-  const { data: walletClient } = useWalletClient();
+  const { walletClient } = useFarcasterWallet();
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { refetchWallets } = useWalletsProvider();
 

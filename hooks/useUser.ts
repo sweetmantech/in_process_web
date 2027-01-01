@@ -2,8 +2,7 @@ import { useEffect, useRef } from "react";
 import useAuthSession from "@/hooks/useAuthSession";
 import useConnectedWallet from "./useConnectedWallet";
 import { useMiniAppProvider } from "@/providers/MiniAppProvider";
-import { useConnection, useConnect } from "wagmi";
-import { config } from "@/providers/WagmiProvider";
+import useFarcasterWallet from "./useFarcasterWallet";
 import useProfile from "./useProfile";
 import { Address } from "viem";
 
@@ -11,8 +10,7 @@ const useUser = () => {
   const { login } = useAuthSession();
   const { privyWallet, isPrivyReady } = useConnectedWallet();
   const { isMiniApp } = useMiniAppProvider();
-  const { isConnected, address: farcasterAddress } = useConnection();
-  const { mutate: connect } = useConnect();
+  const { isConnected, address: farcasterAddress, connect } = useFarcasterWallet();
   const pendingAction = useRef<(() => void) | null>(null);
 
   const signedAddress = (isMiniApp ? farcasterAddress : privyWallet?.address) as
@@ -25,7 +23,7 @@ const useUser = () => {
   const userReady = authReady && !profile.isLoading;
   const isPrepared = () => {
     if (isMiniApp) {
-      if (!isConnected) connect({ connector: config.connectors[0] });
+      if (!isConnected) connect();
       return isConnected;
     }
     if (!isPrivyReady) return false;
